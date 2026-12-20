@@ -211,13 +211,14 @@ body{padding-bottom:84px}}
 .slider::-webkit-scrollbar{display:none}
 .tcard{flex:0 0 min(560px,86%);scroll-snap-align:start;background:var(--card);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;transition:transform .4s}
 .tcard:hover{transform:translateY(-4px)}
-.ba{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:22px;overflow:hidden;min-height:280px}
+.ba{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:22px;overflow:hidden;aspect-ratio:1/1;align-self:start}
+.ba.photo{display:block;background:var(--sagell)}.ba.photo img{width:100%;height:100%;object-fit:cover;display:block}.ba.photo .wm{z-index:1}
 .ba div{position:relative;background:linear-gradient(135deg,#e1e2e6,#cfd1d6);display:grid;place-items:center;color:#7d8087;font:500 .72rem var(--oct)}
 .ba div:last-child{background:linear-gradient(135deg,#cfe8e1,#b5d9cf)}
 .ba div span{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:3px 10px}
 .ba .wm{position:absolute;right:10px;bottom:8px;font:700 .85rem var(--hel);letter-spacing:-.04em;color:rgba(255,255,255,.75)}
 .ba svg{width:46px;height:46px;opacity:.55}
-.tinfo{padding:8px 8px 8px 0;display:flex;flex-direction:column}
+.tinfo{padding:8px 8px 8px 0;display:flex;flex-direction:column;min-height:100%}
 .res{font:500 2rem/1 var(--oct);color:var(--forest)}
 .tmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pill{font:500 .74rem var(--oct);background:#efe3f9;color:var(--forest);padding:5px 11px;border-radius:999px}
@@ -227,7 +228,7 @@ body{padding-bottom:84px}}
 .dots{display:flex;gap:6px;margin-top:22px;justify-content:center}
 .dots button{width:10px;height:10px;border-radius:999px;background:var(--line);transition:.35s}.dots button.on{width:34px;background:var(--forest)}
 .disc{text-align:center;font-size:.85rem;color:var(--mut);margin-top:16px}
-@media(max-width:600px){.tcard{grid-template-columns:1fr}.ba{min-height:220px}}
+@media(max-width:600px){.tcard{grid-template-columns:1fr}.ba{aspect-ratio:1/1}}
 </style>
 <section class="band" id="results">
   <div class="wrap">
@@ -516,9 +517,11 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#yr').textContent=new Date().getFullYear();
 
 /* transformations: placeholder content from the brief */
-const TR=[['[XX] lbs lost','[X] months'],['[XXX] → [XXX] lbs','[X] months'],['[XX] lbs lost','[X] months'],['[XX] lbs + inch loss','[X] months'],['[XX] lbs lost','[X] months']];
+const TR=[{img:'img/t1.jpg',r:'25 lbs lost',t:'5 months',p:'Lost 25 lbs in 5 months.',q:'After this transformation I feel fuller and my energy levels are getting better too.'},['[XX] lbs lost','[X] months'],['[XXX] → [XXX] lbs','[X] months'],['[XX] lbs lost','[X] months'],['[XX] lbs + inch loss','[X] months'],['[XX] lbs lost','[X] months']];
 const pers='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>';
-$('#slider').innerHTML=TR.map(([r,t],i)=>`<article class="tcard" aria-label="Transformation ${i+1} of 5"><div class="ba"><div><span>Before</span>${pers}</div><div><span>After</span>${pers}<em class="wm">TSK</em></div></div><div class="tinfo"><div class="res">${r}</div><div class="tmeta"><span class="pill">${t}</span><span class="pill">Placeholder</span></div><p>[2 to 3 sentence story: who she is, what she struggled with, and how her body changed.]</p><div class="tname">[Client Name], [City]</div><q>"[Optional short quote from the client.]"</q></div></article>`).join('');
+$('#slider').innerHTML=TR.map((x,i)=>{const n=`aria-label="Transformation ${i+1} of ${TR.length}"`;
+  if(x.img)return`<article class="tcard" ${n}><div class="ba photo"><img src="${x.img}" alt="Client before and after: ${esc(x.r)} in ${esc(x.t)}" loading="lazy"><em class="wm">TSK</em></div><div class="tinfo"><div class="res">${esc(x.r)}</div><div class="tmeta"><span class="pill">${esc(x.t)}</span><span class="pill">Client story</span></div><p>${esc(x.p)}</p><q>"${esc(x.q)}"</q></div></article>`;
+  const[r,t]=x;return`<article class="tcard" ${n}><div class="ba"><div><span>Before</span>${pers}</div><div><span>After</span>${pers}<em class="wm">TSK</em></div></div><div class="tinfo"><div class="res">${r}</div><div class="tmeta"><span class="pill">${t}</span><span class="pill">Placeholder</span></div><p>[2 to 3 sentence story: who she is, what she struggled with, and how her body changed.]</p><div class="tname">[Client Name], [City]</div><q>"[Optional short quote from the client.]"</q></div></article>`}).join('');
 const sl=$('#slider'),cards=$$('.tcard');
 $('#dots').innerHTML=cards.map((_,i)=>`<button aria-label="Go to transformation ${i+1}" data-dot="${i}"></button>`).join('');
 let cur=0,auto;
