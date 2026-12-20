@@ -517,13 +517,13 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#yr').textContent=new Date().getFullYear();
 
 /* transformations: placeholder content from the brief */
-const TR=[{img:'img/t1.jpg',r:'25 lbs lost',t:'5 months',p:'Lost 25 lbs in 5 months.',q:'After this transformation I feel fuller and my energy levels are getting better too.'},
+const TR=[{img:'img/t1.jpg',name:'Dr. Tehreem',own:true,r:'25 lbs lost',t:'5 months',p:'My own transformation. I followed the same approach I use with my clients.',q:'After this transformation I feel fuller and my energy levels are getting better too.'},
 {img:'img/t2.jpg',name:'Hareem',r:'10 lbs lost',t:'3 months',p:'She needed structure, patience, and someone who actually understood her body.'},
 {img:'img/t3.jpg',name:'Awais',r:'22 lbs lost',t:'5 months',p:'He feels energetic and is still proving that lasting results don\'t take forever.'},
 {img:'img/t4.jpg',name:'Mohsin',r:'24 lbs lost',t:'4 months',p:'Mohsin is achieving his goals while being in the best shape of his life.'}];
 const pers='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>';
 $('#slider').innerHTML=TR.map((x,i)=>{const n=`aria-label="Transformation ${i+1} of ${TR.length}"`;
-  if(x.img)return`<article class="tcard" ${n}><div class="ba photo"><img src="${x.img}" alt="Client before and after: ${esc(x.r)} in ${esc(x.t)}" loading="lazy"><em class="wm">TSK</em></div><div class="tinfo"><div class="res">${esc(x.r)}</div><div class="tmeta"><span class="pill">${esc(x.t)}</span><span class="pill">${x.name?esc(x.name):'Client story'}</span></div><p>${esc(x.p)}</p>${x.q?`<q>"${esc(x.q)}"</q>`:''}</div></article>`;
+  if(x.img)return`<article class="tcard" ${n}><div class="ba photo"><img src="${x.img}" alt="${x.own?'Dr. Tehreem Khan':esc(x.name||'Client')} before and after: ${esc(x.r)} in ${esc(x.t)}" loading="lazy"><em class="wm">TSK</em></div><div class="tinfo"><div class="res">${esc(x.r)}</div><div class="tmeta"><span class="pill">${esc(x.t)}</span><span class="pill">${x.name?esc(x.name):'Client story'}</span>${x.own?'<span class="pill">My story</span>':''}</div><p>${esc(x.p)}</p>${x.q?`<q>"${esc(x.q)}"</q>`:''}</div></article>`;
   const[r,t]=x;return`<article class="tcard" ${n}><div class="ba"><div><span>Before</span>${pers}</div><div><span>After</span>${pers}<em class="wm">TSK</em></div></div><div class="tinfo"><div class="res">${r}</div><div class="tmeta"><span class="pill">${t}</span><span class="pill">Placeholder</span></div><p>[2 to 3 sentence story: who she is, what she struggled with, and how her body changed.]</p><div class="tname">[Client Name], [City]</div><q>"[Optional short quote from the client.]"</q></div></article>`}).join('');
 const sl=$('#slider'),cards=$$('.tcard');
 $('#dots').innerHTML=cards.map((_,i)=>`<button aria-label="Go to transformation ${i+1}" data-dot="${i}"></button>`).join('');
