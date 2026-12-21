@@ -606,7 +606,7 @@ const STORY=`<div class="mh"><h3>My story</h3><button class="x" aria-label="Clos
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-book],[data-story],[data-legal],[data-sl],[data-dot],[data-ph],[data-call],[data-time]');if(!b)return;
-  if(b.hasAttribute('data-book')){bk={call:'Free Discovery Call',time:''};openM(bookForm(),true);return}
+  if(b.hasAttribute('data-book')){location.href='book.html';return}
   if(b.hasAttribute('data-story')){openM(STORY,true);return}
   if(b.dataset.legal){openM(`<div class="mh"><h3>${b.dataset.legal}</h3><button class="x" aria-label="Close">×</button></div><p style="margin-top:14px;color:var(--mut)">This page will be published from the TSK Diet Client Policies document. Each policy gets its own page, linked here.</p>`);return}
   if(b.dataset.sl){clearInterval(auto);go(cur+ +b.dataset.sl);return}

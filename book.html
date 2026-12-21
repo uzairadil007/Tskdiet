@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Call · TSK Diet</title>
+<meta name="description" content="Answer a few questions and see which program and call fits you before you book with Dr. Tehreem Khan or a TSK dietitian.">
+<meta name="theme-color" content="#111214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Tomorrow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical-warm intake; one question at a time, no clutter.
+   IDEA: a clinic intake card that turns into your personal plan preview.
+   PICTURE: the live question card itself, with a slim progress line; ends in a plan + call preview.
+   COLOUR and TYPE: TSK app Mint theme: #111214, mint #c3e5dd, lavender #e3cdf5 on #f4f4f5; Arimo + Tomorrow numbers.
+   LAYOUT: single centred column, max 640px; sticky top bar with progress; big tap targets. */
+:root{color-scheme:light;--ink:#111214;--mint:#c3e5dd;--mintl:#d9eee8;--mintll:#ecf6f3;--lav:#e3cdf5;--bg:#f4f4f5;--card:#fff;--mut:#6b6e75;--line:#e3e4e8;--err:#a33b2b;--hel:"Helvetica World",Arimo,Helvetica,Arial,sans-serif;--oct:"TT Octo Square",Tomorrow,Arimo,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--hel);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:10;background:rgba(244,244,245,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tbar{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:14px 18px}
+.logo{font:700 1.5rem/1 var(--hel);letter-spacing:-.06em;text-decoration:none;color:var(--ink)}
+.stepn{margin-left:auto;font:500 .8rem var(--oct);color:var(--mut)}
+.back{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line);transition:opacity .25s}
+.back[hidden]{display:grid;opacity:0;pointer-events:none}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+main{max-width:640px;margin:0 auto;padding:26px 18px 120px}
+.card{animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.card.out{animation:out .22s ease-in forwards}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}
+@keyframes out{to{opacity:0;transform:translateY(-14px)}}
+.kick{font:500 .78rem var(--oct);color:var(--mut)}
+.q{font-size:clamp(1.6rem,5.4vw,2.2rem);margin-top:10px}
+.sub{color:var(--mut);margin-top:10px;font-size:1rem}
+.field{margin-top:22px}
+.field label,.lab{display:block;font-weight:600;font-size:.88rem;margin-bottom:8px}
+.inp{width:100%;min-height:58px;border:0;border-radius:20px;background:#fff;padding:14px 18px;font-size:17px;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s}
+.inp:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.unit{display:inline-flex;background:#fff;border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:10px}
+.unit button{padding:6px 14px;border-radius:999px;font:500 .8rem var(--oct);color:var(--mut)}.unit button.on{background:var(--ink);color:#fff}
+.opts{display:grid;gap:10px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border-radius:22px;padding:16px 18px;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s,background .2s,transform .2s}
+.opt:hover{transform:translateY(-1px)}
+.opt .bx{width:24px;height:24px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px #b9bcc3;transition:.2s;display:grid;place-items:center}
+.opts.multi .opt .bx{border-radius:8px}
+.opt.on{box-shadow:inset 0 0 0 2px var(--ink);background:var(--mintll)}
+.opt.on .bx{background:var(--ink);box-shadow:none}
+.opt.on .bx::after{content:"";width:10px;height:6px;border-left:2.5px solid var(--mint);border-bottom:2.5px solid var(--mint);transform:rotate(-45deg) translate(1px,-1px)}
+.opt b{display:block;font-weight:600}.opt small{display:block;color:var(--mut);font-size:.86rem;line-height:1.4;margin-top:2px}
+.opts.two{grid-template-columns:1fr 1fr}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.92rem;color:var(--mut);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ink)}
+.err{color:var(--err);font-size:.88rem;font-weight:600;min-height:1.3em;margin-top:12px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:linear-gradient(transparent,var(--bg) 30%);padding:26px 18px 18px}
+.foot .in{max-width:640px;margin:0 auto}
+.next{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 8px 0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:1.02rem;transition:transform .2s,opacity .2s}
+.next:active{transform:scale(.98)}.next[disabled]{opacity:.35;pointer-events:none}
+.next .ar{width:42px;height:42px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center}
+.hint{font-size:.78rem;color:var(--mut);text-align:center;margin-top:8px}
+.foot[hidden]{display:none}
+</style>
+<header class="top">
+  <div class="tbar"><button class="back" id="back" aria-label="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><a class="logo" href="./">TSK</a><span class="stepn" id="stepn"></span></div>
+  <div class="prog"><i id="bar"></i></div>
+</header>
+<main id="main" aria-live="polite"></main>
+<div class="foot" id="foot"><div class="in"><button class="next" id="next">Continue<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><p class="hint" id="hint">Press Enter ↵</p></div></div>
+
+<style>
+.intro .big{font-size:clamp(2rem,7vw,2.8rem);margin-top:14px}
+.intro .lst{display:grid;gap:10px;margin-top:26px}
+.intro .lst div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:12px}
+.intro .lst span{width:44px;height:44px;border-radius:50%;background:var(--mintl);display:grid;place-items:center;font:500 .85rem var(--oct)}
+.intro .lst div:nth-child(2) span{background:var(--lav)}.intro .lst div:nth-child(3) span{background:var(--ink);color:var(--mint)}
+.time{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:500 .8rem var(--oct);background:#fff;padding:7px 12px;border-radius:999px}
+.bmi{margin-top:22px;background:var(--ink);color:#fff;border-radius:26px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;animation:in .5s}
+.bmi .v{font:500 3rem/1 var(--oct);color:var(--mint);grid-row:span 2}
+.bmi b{font-size:1.05rem}.bmi span{font-size:.86rem;color:#c3c6cc}
+.scale{grid-column:1/-1;position:relative;height:8px;border-radius:8px;margin-top:12px;background:linear-gradient(90deg,#9ec5ff 0 18%,var(--mint) 18% 40%,#f2d58a 40% 62%,#f0a58a 62%)}
+.scale i{position:absolute;top:-5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ink);transform:translateX(-50%);transition:left 1s cubic-bezier(.2,.8,.2,1);left:0}
+.bmi small{grid-column:1/-1;color:#a8abb2;font-size:.76rem;margin-top:6px}
+</style>
+<style>
+.res h2{font-size:clamp(1.8rem,6vw,2.5rem);margin-top:8px}
+.plan{margin-top:22px;border-radius:30px;padding:24px;background:var(--mint);position:relative;overflow:hidden}
+.plan .tag{font:500 .76rem var(--oct);background:var(--ink);color:var(--mint);padding:5px 11px;border-radius:999px;display:inline-block}
+.plan h3{font-size:1.6rem;margin-top:14px}
+.plan p{margin-top:8px;color:#25302d}
+.plan .price{font:500 1.2rem var(--oct);margin-top:14px}
+.why{margin-top:14px;background:#fff;border-radius:26px;padding:20px}
+.why h4,.sec h4{margin:0 0 10px;font-size:.95rem}
+.why ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.why li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.95rem;line-height:1.45}
+.why li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--lav);margin-top:3px}
+.sec{margin-top:30px}
+.calls{display:grid;gap:12px}
+.call{position:relative;text-align:left;width:100%;background:#fff;border-radius:28px;padding:20px;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .25s,background .25s}
+.call.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.call .rec{position:absolute;top:-10px;right:18px;font:500 .72rem var(--oct);background:var(--lav);padding:5px 10px;border-radius:999px}
+.call .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.call h3{font-size:1.2rem}.call .who{color:var(--mut);font-size:.88rem;margin-top:2px}
+.call .pr{font:600 1.2rem var(--oct);white-space:nowrap;text-align:right}.call .pr small{display:block;font:500 .72rem var(--oct);color:var(--mut)}
+.call .radio{position:absolute;left:20px;top:22px;display:none}
+.agenda{list-style:none;padding:0;margin:16px 0 0;counter-reset:a;display:grid;gap:0}
+.agenda li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:0 0 12px;font-size:.92rem;line-height:1.45;counter-increment:a}
+.agenda li::before{content:counter(a);width:26px;height:26px;border-radius:50%;background:var(--mintl);display:grid;place-items:center;font:500 .74rem var(--oct)}
+.agenda li::after{content:"";position:absolute;left:12.5px;top:28px;bottom:2px;width:1.5px;background:var(--line)}
+.agenda li:last-child::after{display:none}
+.agenda li:last-child::before{background:var(--ink);color:var(--mint)}
+.ends{background:var(--mintll);border-radius:16px;padding:10px 14px;font-size:.88rem;margin-top:4px}
+.pick{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700}
+.pick .bx{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px #b9bcc3;display:grid;place-items:center}
+.call.on .pick .bx{background:var(--ink);box-shadow:none}.call.on .pick .bx::after{content:"";width:10px;height:6px;border-left:2.5px solid var(--mint);border-bottom:2.5px solid var(--mint);transform:rotate(-45deg) translate(1px,-1px)}
+.alt{margin-top:14px;background:#fff;border-radius:22px;padding:16px 18px;font-size:.92rem}
+.alt a{font-weight:700;color:var(--ink)}
+.sum{display:grid;gap:0;background:#fff;border-radius:22px;padding:6px 18px;margin-top:22px}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.sum div:last-child{border:0}.sum span{color:var(--mut)}.sum b{text-align:right;font-weight:600}
+.done{text-align:center;padding-top:30px}
+.tick{width:92px;height:92px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin:0 auto 18px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.tick path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .35s forwards}
+@keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}
+.wa{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:0 8px 0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;margin-top:22px}
+.wa .ar{width:42px;height:42px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center}
+.note{font-size:.8rem;color:var(--mut);margin-top:14px}
+@media(max-width:420px){.opts.two{grid-template-columns:1fr 1fr}.call .hd{flex-direction:column}.call .pr{text-align:left}}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WA='923427095503';
+const A={name:'',gender:'',age:'',phone:'',wa:'',same:true,hU:'cm',h:'',ft:'',inch:'',wU:'kg',w:'',goal:'',tries:'',stops:[],med:[],support:'',budget:'',start:'',call:'',time:''};
+const GOALS=['Fat loss / weight loss','Belly fat and stubborn fat','Postpartum weight loss','PCOS and hormonal balance','Thyroid','Diabetes, insulin resistance and pre-diabetes','Gut health and bloating','Low energy, poor sleep and stress','Muscle gain and strength','Restarting after falling off track','General health and lifestyle'];
+const ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const first=()=>esc((A.name||'').trim().split(/\s+/)[0]||'there');
+const hcm=()=>A.hU==='cm'?+A.h:((+A.ft||0)*30.48+(+A.inch||0)*2.54);
+const wkg=()=>A.wU==='kg'?+A.w:(+A.w||0)*0.4536;
+const bmi=()=>{const h=hcm()/100,w=wkg();return h>0&&w>0?w/(h*h):0};
+// South Asian adult cut-offs (WHO expert consultation, 2004)
+const bmiCat=b=>b<18.5?['Underweight','Below the healthy range']:b<23?['Healthy range','For South Asian adults, 18.5 to 22.9']:b<27.5?['Above the healthy range','For South Asian adults, 23 to 27.4']:['Well above the healthy range','For South Asian adults, 27.5 and over'];
+
+/* ---------- steps ---------- */
+const opt=(key,v,b,s,multi)=>{const on=multi?A[key].includes(v):A[key]===v;return`<button type="button" class="opt ${on?'on':''}" data-k="${key}" data-v="${esc(v)}" ${multi?'data-m="1"':''} aria-pressed="${on}"><span class="bx"></span><span><b>${esc(b||v)}</b>${s?`<small>${esc(s)}</small>`:''}</span></button>`};
+const STEPS=[
+ {id:'intro',noProg:true,btn:"Let's start",render:()=>`<div class="intro"><span class="kick">TSK Diet · Book a Call</span><h1 class="big">Let's find the right call for you.</h1><p class="sub">Answer a few short questions. At the end you'll see which program fits your goal, what your call will cover, and who it's with, before you book anything.</p>
+  <div class="lst"><div><span>01</span><p>Your details and body numbers</p></div><div><span>02</span><p>A few questions about your goal and routine</p></div><div><span>03</span><p>Your suggested program and call, then book</p></div></div><span class="time">⏱ About 2 minutes</span></div>`},
+ {id:'name',q:"First, what's your name?",render:()=>`<div class="field"><label for="f-name">Full name</label><input class="inp" id="f-name" autocomplete="name" value="${esc(A.name)}" placeholder="e.g. Ayesha Khan"></div>`,
+  save:()=>{A.name=$('#f-name').value.trim()},ok:()=>A.name.length>1||'Please add your name.'},
+ {id:'gender',q:()=>`Nice to meet you, ${first()}. Are you…`,sub:'This helps us suggest the right dietitian and fee.',auto:true,render:()=>`<div class="opts two">${opt('gender','Female')}${opt('gender','Male')}</div>`,ok:()=>!!A.gender||'Please choose one.'},
+ {id:'age',q:'How old are you?',render:()=>`<div class="field"><label for="f-age">Age in years</label><input class="inp" id="f-age" type="number" inputmode="numeric" min="10" max="100" value="${esc(A.age)}" placeholder="e.g. 32"></div>`,
+  save:()=>{A.age=$('#f-age').value.trim()},ok:()=>(+A.age>=10&&+A.age<=100)||'Please enter an age between 10 and 100.'},
+ {id:'contact',q:'How can we reach you?',sub:'We only use this to confirm your call.',render:()=>`<div class="field"><label for="f-ph">Phone number</label><input class="inp" id="f-ph" type="tel" autocomplete="tel" value="${esc(A.phone)}" placeholder="+92 3xx xxxxxxx"></div>
+  <label class="chk"><input type="checkbox" id="f-same" ${A.same?'checked':''}> This is also my WhatsApp number</label>
+  <div class="field" id="wa-f" ${A.same?'hidden':''}><label for="f-wa">WhatsApp number</label><input class="inp" id="f-wa" type="tel" value="${esc(A.wa)}" placeholder="+92 3xx xxxxxxx"></div>`,
+  save:()=>{A.phone=$('#f-ph').value.trim();A.same=$('#f-same').checked;A.wa=A.same?A.phone:$('#f-wa').value.trim()},
+  ok:()=>{const r=/^[+\d][\d\s-]{8,}$/;return !r.test(A.phone)?'Please add a phone number we can reach.':!r.test(A.wa)?'Please add your WhatsApp number.':true}},
+ {id:'body',q:'Your height and weight',sub:'Rough numbers are fine.',render:bodyHTML,save:saveBody,
+  ok:()=>{const h=hcm(),w=wkg();return h<100||h>230?'Please check your height.':w<25||w>300?'Please check your weight.':true}},
+ {id:'goal',q:"What's your main goal right now?",auto:true,render:()=>`<div class="opts">${GOALS.map(g=>opt('goal',g)).join('')}</div>`,ok:()=>!!A.goal||'Please choose your main goal.'},
+ {id:'tries',q:'How many times have you started a diet and stopped?',auto:true,render:()=>`<div class="opts">${opt('tries','This is my first real try')}${opt('tries','2 to 3 times')}${opt('tries','More times than I can count')}</div>`,ok:()=>!!A.tries||'Please choose one.'},
+ {id:'stops',q:'What usually makes you stop?',sub:'Choose all that apply.',render:()=>`<div class="opts multi">${['My schedule gets too busy','Family meals and dawats','Cravings and hunger','I see no results and lose hope','No one checks on me','Health issues or low energy'].map(v=>opt('stops',v,'','',true)).join('')}</div>`,ok:()=>A.stops.length>0||'Please choose at least one.'},
+ {id:'med',q:'Do any of these apply to you?',sub:'Choose all that apply. This keeps your plan safe.',render:()=>`<div class="opts multi">${['PCOS','Thyroid','Diabetes or insulin resistance','Pregnant or breastfeeding','Other condition under treatment','None of these'].map(v=>opt('med',v,'','',true)).join('')}</div>`,ok:()=>A.med.length>0||'Please choose at least one, or "None of these".'},
+ {id:'support',q:'How much support would you like?',auto:true,render:()=>`<div class="opts">${opt('support','personal','Dr. Tehreem guiding me personally','One-to-one, with a plan built around my story')}${opt('support','team','Daily coaching from a trained team','With Dr. Tehreem overseeing my progress')}${opt('support','challenge','A structured 100-day challenge','Clear targets, a group and accountability')}${opt('support','community','An affordable start to fix the basics','Nutrition, water and movement first')}</div>`,ok:()=>!!A.support||'Please choose one.'},
+ {id:'budget',q:'What monthly budget feels right for your health?',sub:'Be honest. It helps us suggest something you can stick with.',auto:true,render:()=>`<div class="opts">${opt('budget','Under PKR 5,000')}${opt('budget','PKR 5,000 to 25,000')}${opt('budget','PKR 25,000 or more')}${opt('budget','Not sure yet')}</div>`,ok:()=>!!A.budget||'Please choose one.'},
+ {id:'start',q:'When would you like to start?',auto:true,render:()=>`<div class="opts">${opt('start','This week')}${opt('start','This month')}${opt('start','Just exploring for now')}</div>`,ok:()=>!!A.start||'Please choose one.'},
+ {id:'result',noProg:true,render:resultHTML,btn:'Continue to booking',ok:()=>!!A.call||'Please choose a call.'},
+ {id:'time',q:'When suits you best?',sub:'Pakistan time. Our team will confirm the exact slot on WhatsApp.',auto:false,btn:'Review my booking',render:()=>`<div class="opts">${opt('time','Morning','Morning','9 am to 12 pm')}${opt('time','Afternoon','Afternoon','12 pm to 4 pm')}${opt('time','Evening','Evening','4 pm to 8 pm')}</div>`,ok:()=>!!A.time||'Please choose a time.'},
+ {id:'review',noProg:true,btn:'Confirm and send on WhatsApp',render:reviewHTML,ok:()=>$('#f-ok').checked||'Please tick the box to continue.'},
+ {id:'done',noProg:true,render:doneHTML}
+];
+
+function bodyHTML(){const b=bmi();return`<div class="row"><div class="field"><span class="lab">Height</span><div class="unit">${['cm','ft'].map(u=>`<button type="button" class="${A.hU===u?'on':''}" data-hu="${u}">${u==='cm'?'cm':'ft / in'}</button>`).join('')}</div>${A.hU==='cm'?`<input class="inp" id="f-h" type="number" inputmode="decimal" value="${esc(A.h)}" placeholder="162" aria-label="Height in cm">`:`<div class="row"><input class="inp" id="f-ft" type="number" inputmode="numeric" value="${esc(A.ft)}" placeholder="5 ft" aria-label="Feet"><input class="inp" id="f-in" type="number" inputmode="numeric" value="${esc(A.inch)}" placeholder="4 in" aria-label="Inches"></div>`}</div>
+ <div class="field"><span class="lab">Weight</span><div class="unit">${['kg','lbs'].map(u=>`<button type="button" class="${A.wU===u?'on':''}" data-wu="${u}">${u}</button>`).join('')}</div><input class="inp" id="f-w" type="number" step="0.1" inputmode="decimal" value="${esc(A.w)}" placeholder="${A.wU==='kg'?'70':'154'}" aria-label="Weight"></div></div><div id="bmi-out">${bmiBox(b)}</div>`}
+function bmiBox(b){if(!b||b<10||b>80)return'';const [c,s]=bmiCat(b),pos=Math.max(2,Math.min(98,(b-14)/(36-14)*100));
+ const kid=+A.age&&+A.age<18,preg=A.med.includes('Pregnant or breastfeeding');
+ return`<div class="bmi"><span class="v">${b.toFixed(1)}</span><b>Your BMI: ${c}</b><span>${s}</span><div class="scale"><i style="left:${pos}%"></i></div><small>${kid?'BMI ranges are for adults. For under-18s we look at growth instead, on the call.':'BMI is a starting point, not a verdict. We also look at waist, energy, sleep and blood work.'}</small></div>`}
+function saveBody(){if(A.hU==='cm')A.h=($('#f-h')||{}).value||'';else{A.ft=($('#f-ft')||{}).value||'';A.inch=($('#f-in')||{}).value||''}A.w=($('#f-w')||{}).value||''}
+
+/* ---------- recommendation ---------- */
+const female=()=>A.gender==='Female';
+const dietFee=()=>female()?'Free':'PKR 2,500';
+function rec(){
+ const medFlags=A.med.filter(m=>m!=='None of these'),complex=A.med.includes('Pregnant or breastfeeding')||medFlags.length>=2;
+ const many=A.tries==='More times than I can count',low=A.budget==='Under PKR 5,000',hi=A.budget==='PKR 25,000 or more',explore=A.start==='Just exploring for now';
+ let prog,why=[];
+ if(A.support==='personal'||(complex&&!low)){prog='premium'}
+ else if(A.support==='team'&&(hi||A.budget==='Not sure yet')){prog='hybrid'}
+ else if(A.support==='community'||low){prog='gft'}
+ else if(A.support==='team'){prog='challenge'}
+ else prog='challenge';
+ let ch='Consistency Challenge';
+ if(prog==='challenge'){if(A.goal==='Restarting after falling off track'||many)ch='Comeback Challenge';else if(A.goal==='Belly fat and stubborn fat'||A.goal==='Muscle gain and strength'||A.stops.includes('I see no results and lose hope'))ch='Build & Burn Challenge'}
+ if(A.stops.includes('My schedule gets too busy'))why.push('A busy schedule is your main barrier, so we start with a routine and timetable that fit your day.');
+ if(A.stops.includes('No one checks on me'))why.push('You do better with accountability, so regular check-ins are part of your plan.');
+ if(A.stops.includes('Family meals and dawats'))why.push('Desi food stays on your plate. We plan around family meals and dawats.');
+ if(A.stops.includes('Cravings and hunger'))why.push('We fix cravings with protein, fibre and sleep, not willpower.');
+ if(many)why.push("You've started many times. This time we fix consistency first, so it sticks.");
+ if(medFlags.length&&!A.med.includes('None of these'))why.push(`You mentioned ${medFlags.join(', ')}. Your plan has to account for this${complex?', which is why Dr. Tehreem should see you herself':''}.`);
+ if(!why.length)why.push(`Your goal is ${A.goal.toLowerCase()}, and your plan is built around it from day one.`);
+ const callRec=(prog==='premium'||complex)?'dr':'diet';
+ return{prog,ch,why:why.slice(0,4),callRec,explore};
+}
+const PROGS={
+ premium:{tag:'Suggested program',name:'Premium 1:1 Coaching with Dr. Tehreem',desc:"Work directly with Dr. Tehreem. Your program and fee are set after she's heard your full story.",price:'Pricing shared after your meeting'},
+ hybrid:{tag:'Suggested program',name:'Hybrid Coaching',desc:'Day-to-day coaching from a trained team, with Dr. Tehreem overseeing your progress and plan.',price:'PKR 25,000 / month'},
+ challenge:{tag:'Suggested program',name:'100-Day Challenge',desc:'',price:'Details shared on your call'},
+ gft:{tag:'Suggested program',name:'Get Fit Together',desc:'Our most affordable program. Fix the basics first: nutrition, hydration and movement. Includes 2 live video calls a week with Dr. Tehreem and live workout sessions.',price:'PKR 1,400 / month'}};
+const CH={'Consistency Challenge':'For busy people who don\'t want to count everything. Simple protein and fibre targets in every meal, more walking, and real accountability.','Build & Burn Challenge':'For "all or nothing" people ready to step up their effort and go after stubborn fat.','Comeback Challenge':'For anyone who lost weight before, fell off track, and now finds it scary to start again.'};
+function callsHTML(r){
+ const C=[{id:'dr',name:'Deep-Dive Zoom Meeting',who:'With Dr. Tehreem Khan · on Zoom · 30 to 40 min',price:'PKR 6,000',agenda:['Dr. Tehreem reviews your answers before the call','You go through what you\'ve struggled with, and why it keeps happening','She maps out a clear roadmap with a timeline for your goal','She recommends the program that fits you and explains the fee'],ends:'You leave with a personal roadmap, a timeline and a clear recommendation from Dr. Tehreem.'},
+  {id:'diet',name:'Discovery Call',who:'With a TSK dietitian',price:dietFee(),priceNote:female()?'for women':'for men',agenda:['She listens to your story and goals properly','She explains how our programs work, in plain words','She tells you which program fits your goal, routine and budget','She shares the next steps to join, with no pressure'],ends:'You leave knowing exactly which program fits you and how to start.'}];
+ if(r.callRec==='diet')C.reverse();
+ return C.map(c=>`<button type="button" class="call ${A.call===c.id?'on':''}" data-call="${c.id}" aria-pressed="${A.call===c.id}">${r.callRec===c.id?'<span class="rec">Suggested for you</span>':''}<div class="hd"><div><h3>${c.name}</h3><p class="who">${c.who}</p></div><div class="pr">${c.price}${c.priceNote?`<small>${c.priceNote}</small>`:''}</div></div><ol class="agenda">${c.agenda.map(a=>`<li><span>${esc(a)}</span></li>`).join('')}</ol><p class="ends"><b>Where it ends:</b> ${esc(c.ends)}</p><span class="pick"><span class="bx"></span>${A.call===c.id?'Selected':'Choose this call'}</span></button>`).join('');}
+function resultHTML(){const r=rec(),P=PROGS[r.prog];if(!A.call)A.call=r.callRec;
+ const desc=r.prog==='challenge'?CH[r.ch]:P.desc,name=r.prog==='challenge'?r.ch:P.name;
+ return`<div class="res"><span class="kick">Your results, ${first()}</span><h2>Here's the path we'd suggest.</h2>
+ <div class="plan"><span class="tag">${P.tag}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p><p class="price">${P.price}</p></div>
+ <div class="why"><h4>Why this fits you</h4><ul>${r.why.map(w=>`<li><span>${esc(w)}</span></li>`).join('')}</ul></div>
+ ${r.explore||r.prog==='gft'?`<div class="alt">Just exploring? You don't have to book yet. <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Assalam o Alaikum, I'd like to know more about ${name}.`)}">Ask us about ${esc(name)} on WhatsApp</a>.</div>`:''}
+ <div class="sec"><h4>Choose your call. Here's exactly what happens on each.</h4><div class="calls">${callsHTML(r)}</div></div></div>`}
+function reviewHTML(){const r=rec(),name=r.prog==='challenge'?r.ch:PROGS[r.prog].name,call=A.call==='dr'?'Deep-Dive Zoom Meeting with Dr. Tehreem · PKR 6,000':`Discovery Call with a TSK dietitian · ${dietFee()}`,b=bmi();
+ return`<span class="kick">Almost done</span><h1 class="q">Check your details, ${first()}</h1><div class="sum">${[['Call',call],['Suggested program',name],['Preferred time',A.time+' (Pakistan time)'],['Name',A.name],['Gender, age',A.gender+', '+A.age],['WhatsApp',A.wa],['Height, weight',`${Math.round(hcm())} cm, ${wkg().toFixed(1)} kg`],['BMI',b?b.toFixed(1):'-'],['Main goal',A.goal]].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+ <label class="chk" style="margin-top:18px"><input type="checkbox" id="f-ok"> I agree that TSK Diet can use these answers to prepare my call and contact me on WhatsApp.</label>
+ <p class="note">${A.call==='dr'?'Your PKR 6,000 meeting fee is confirmed by our team on WhatsApp before your slot is booked.':(female()?'Your discovery call is free.':'Your PKR 2,500 call fee is confirmed by our team on WhatsApp before your slot is booked.')}</p>`}
+function message(){const r=rec(),name=r.prog==='challenge'?r.ch:PROGS[r.prog].name,b=bmi();
+ return [`Assalam o Alaikum, I'd like to book a call.`,``,`Call: ${A.call==='dr'?'Deep-Dive Zoom Meeting with Dr. Tehreem (PKR 6,000)':'Discovery Call with a TSK dietitian ('+dietFee()+')'}`,`Preferred time: ${A.time} (Pakistan time)`,`Suggested program: ${name}`,``,`Name: ${A.name}`,`Gender: ${A.gender}`,`Age: ${A.age}`,`Phone: ${A.phone}`,`WhatsApp: ${A.wa}`,`Height: ${Math.round(hcm())} cm`,`Weight: ${wkg().toFixed(1)} kg`,`BMI: ${b?b.toFixed(1):'-'}`,`Main goal: ${A.goal}`,`Diet attempts: ${A.tries}`,`What makes me stop: ${A.stops.join(', ')}`,`Health: ${A.med.join(', ')}`,`Support wanted: ${({personal:'Dr. Tehreem personally',team:'Daily team coaching',challenge:'100-day challenge',community:'Affordable start'})[A.support]}`,`Budget: ${A.budget}`,`Start: ${A.start}`].join('\n')}
+function doneHTML(){const url=`https://wa.me/${WA}?text=${encodeURIComponent(message())}`;
+ return`<div class="done"><div class="tick"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#c3e5dd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 class="q">One last tap, ${first()}</h1><p class="sub" style="max-width:44ch;margin:10px auto 0">Send your answers to our team on WhatsApp. We'll confirm your ${A.call==='dr'?'meeting with Dr. Tehreem':'call'} and your exact time.</p><a class="wa" id="sendwa" href="${url}">Send on WhatsApp<span class="ar">${ARR}</span></a><p class="note">Or message us at +92 342 7095503</p><p class="note"><a href="./" style="color:var(--ink)">Back to the website</a></p></div>`}
+
+/* ---------- engine ---------- */
+let i=0;const main=$('#main'),nx=$('#next'),bk=$('#back'),ft=$('#foot');
+const counted=STEPS.filter(s=>!s.noProg).length;
+function draw(dir){const s=STEPS[i];
+ const idx=STEPS.slice(0,i+1).filter(x=>!x.noProg).length;
+ $('#stepn').textContent=s.noProg?(s.id==='intro'?'':s.id==='result'?'Your plan':s.id==='review'?'Review':'Done'):`${idx} of ${counted}`;
+ $('#bar').style.width=(s.id==='intro'?0:s.id==='done'?100:Math.min(100,(STEPS.slice(0,i).filter(x=>!x.noProg).length/(counted+2))*100+6))+'%';
+ bk.hidden=i===0||s.id==='done';
+ const q=typeof s.q==='function'?s.q():s.q;
+ main.innerHTML=`<section class="card">${q?`<span class="kick">${s.id==='result'||s.id==='review'?'':'Question '+idx}</span><h1 class="q">${q}</h1>${s.sub?`<p class="sub">${s.sub}</p>`:''}`:''}${s.render()}<p class="err" id="err" role="alert"></p></section>`;
+ ft.hidden=s.id==='done';nx.firstChild.textContent=s.btn||'Continue';
+ $('#hint').style.display=matchMedia('(hover:hover)').matches&&!['result','review','done'].includes(s.id)?'':'none';
+ scrollTo({top:0,behavior:dir?'smooth':'auto'});
+ const f=main.querySelector('input:not([type=checkbox])');if(f&&matchMedia('(hover:hover)').matches)f.focus();
+ if(s.id==='done')$('#sendwa').addEventListener('click',()=>{try{localStorage.removeItem('tsk-book')}catch(e){}});
+ try{localStorage.setItem('tsk-book',JSON.stringify({A,i}))}catch(e){}}
+function go(d){const s=STEPS[i];if(d>0){s.save&&s.save();const r=s.ok?s.ok():true;if(r!==true){$('#err').textContent=r;return}}
+ const c=main.querySelector('.card');if(c){c.classList.add('out');setTimeout(()=>{i=Math.max(0,Math.min(STEPS.length-1,i+d));draw(d)},200)}}
+nx.addEventListener('click',()=>go(1));bk.addEventListener('click',()=>{STEPS[i].save&&STEPS[i].save();go(-1)});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!['result','review','done'].includes(STEPS[i].id)&&e.target.tagName!=='BUTTON'){e.preventDefault();go(1)}});
+main.addEventListener('click',e=>{const o=e.target.closest('.opt');
+ if(o){const k=o.dataset.k,v=o.dataset.v;
+  if(o.dataset.m){let a=A[k];if(v==='None of these')a=a.includes(v)?[]:[v];else{a=a.filter(x=>x!=='None of these');a=a.includes(v)?a.filter(x=>x!==v):[...a,v]}A[k]=a;
+   $$(`.opt[data-k="${k}"]`).forEach(x=>{const on=A[k].includes(x.dataset.v);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+  else{A[k]=v;$$(`.opt[data-k="${k}"]`).forEach(x=>{x.classList.toggle('on',x===o);x.setAttribute('aria-pressed',x===o)});if(STEPS[i].auto)setTimeout(()=>go(1),260)}
+  $('#err').textContent='';return}
+ const c=e.target.closest('.call');if(c){if(e.target.closest('a'))return;A.call=c.dataset.call;$$('.call').forEach(x=>{const on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.querySelector('.pick').lastChild.textContent=on?'Selected':'Choose this call'});$('#err').textContent='';return}
+ const hu=e.target.closest('[data-hu]');if(hu){saveBody();A.hU=hu.dataset.hu;draw();return}
+ const wu=e.target.closest('[data-wu]');if(wu){saveBody();if(A.w){A.w=wu.dataset.wu==='lbs'&&A.wU==='kg'?(A.w*2.2046).toFixed(1):wu.dataset.wu==='kg'&&A.wU==='lbs'?(A.w*0.4536).toFixed(1):A.w}A.wU=wu.dataset.wu;draw();return}});
+main.addEventListener('input',e=>{if(e.target.id==='f-same')return;if(['f-h','f-ft','f-in','f-w'].includes(e.target.id)){saveBody();$('#bmi-out').innerHTML=bmiBox(bmi())}});
+main.addEventListener('change',e=>{if(e.target.id==='f-same'){A.same=e.target.checked;$('#wa-f').hidden=A.same}});
+// resume where they left off
+try{const s=JSON.parse(localStorage.getItem('tsk-book'));if(s&&s.A&&s.i>0&&s.i<STEPS.length-1){Object.assign(A,s.A);i=Math.min(s.i,STEPS.findIndex(x=>x.id==='result'))}}catch(e){}
+draw();
+}
+</script>
+</body>
+</html>
