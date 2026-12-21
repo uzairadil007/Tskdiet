@@ -393,29 +393,36 @@ body{padding-bottom:84px}}
 
 <style>
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;perspective:900px}
-.rc{position:relative;isolation:isolate;background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column}
-.rc::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),var(--sage),#e3cdf5 25%,transparent 45%,transparent 70%,var(--sage));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:whirl 5s linear infinite;animation-delay:calc(var(--k)*-.6s);pointer-events:none}
+.rhead2{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.rtrack{display:flex;align-items:center;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:30px;padding:30px max(16px,calc(50% - 200px));-webkit-overflow-scrolling:touch;cursor:grab}
+.rtrack::-webkit-scrollbar{display:none}
+.rtrack:active{cursor:grabbing}
+.rc{flex:0 0 min(400px,84vw);scroll-snap-align:center;position:relative;isolation:isolate;background:var(--card);border-radius:30px;padding:24px;display:flex;flex-direction:column;transform-origin:50% 80%;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s,box-shadow .5s;will-change:transform}
+.rc.act{box-shadow:0 30px 60px -34px rgba(17,18,20,.5)}
+.rc::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),var(--sage),#e3cdf5 25%,transparent 45%,transparent 70%,var(--sage));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:whirl 5s linear infinite;opacity:0;transition:opacity .5s;pointer-events:none}
+.rc.act::before{opacity:1}
 @keyframes whirl{to{--a:360deg}}
-.rc.rv{opacity:0;transform:rotate(var(--rot,-14deg)) scale(.78) translateY(50px);filter:blur(6px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.2,1.15),filter .9s;transition-delay:calc(var(--k)*90ms)}
-.rc.rv:nth-child(even){--rot:14deg}
-.rc.rv.in{opacity:1;transform:none;filter:none}
-.rc.rv.in:hover{transform:translateY(-6px) rotate(-1deg)}
 .rc .rtag{align-self:flex-start;font:500 .74rem var(--oct);background:var(--sagel);padding:5px 11px;border-radius:999px}
 .rc:nth-child(3n+2) .rtag{background:#efe3f9}.rc:nth-child(3n) .rtag{background:var(--forest);color:var(--sage)}
-.rc q{display:block;margin-top:12px;font-size:.98rem;line-height:1.55;quotes:none;flex:1}
+.rc q{display:block;margin-top:12px;font-size:.97rem;line-height:1.6;quotes:none;white-space:pre-line}
 .rc q::before{content:"\201C";display:block;font:700 2.4rem/0.6 var(--hel);color:var(--sage);margin:10px 0 6px}
 .who{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.who .av{width:36px;height:36px;border-radius:50%;background:var(--sagel);display:grid;place-items:center;font:600 .74rem var(--oct);color:var(--forest)}
-.who b{display:block;font-size:.92rem}.who span{font-size:.78rem;color:var(--mut)}
-@media(max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.rgrid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.rc::before{animation:none}.rc.rv{opacity:1;transform:none;filter:none}}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--sagel);display:grid;place-items:center;font:600 .74rem var(--oct);color:var(--forest)}
+.who b{display:block;font-size:.93rem}.who span{font-size:.78rem;color:var(--mut)}
+.rdots{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.rdots button{width:9px;height:9px;border-radius:999px;background:var(--line);transition:.35s}.rdots button.on{width:30px;background:var(--forest)}
+.swipe{display:none;align-items:center;justify-content:center;gap:8px;font:500 .78rem var(--oct);color:var(--mut);margin-top:10px}
+.swipe i{display:inline-block;width:22px;height:2px;background:currentColor;position:relative;animation:sw2 1.6s ease-in-out infinite}
+@keyframes sw2{50%{transform:translateX(-8px)}}
+@media(hover:none){.swipe{display:flex}}
+@media (prefers-reduced-motion:reduce){.rc::before{animation:none}.swipe i{animation:none}}
 </style>
 <section class="band" id="reviews" style="padding-top:0">
   <div class="wrap">
-    <div class="rv" style="text-align:center"><span class="eyebrow"><i></i>Reviews</span><h2 class="h2">What clients say</h2><p class="lead" style="margin-inline:auto">In their own words, sent to us on WhatsApp.</p></div>
-    <div class="rgrid" id="rgrid"></div>
+    <div class="rhead2 rv"><div><span class="eyebrow"><i></i>Reviews</span><h2 class="h2">What clients say</h2><p class="lead">In their own words, sent to us on WhatsApp.</p></div><div class="arrows"><button data-rv="-1" aria-label="Previous review"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-rv="1" aria-label="Next review"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  </div>
+  <div class="rtrack" id="rgrid" tabindex="0" aria-label="Client reviews"></div>
+  <div class="wrap"><div class="rdots" id="rdots"></div><p class="swipe"><i></i>Swipe for more</p>
   </div>
 </section>
 
@@ -547,10 +554,31 @@ const startAuto=()=>{if(RM)return;clearInterval(auto);auto=setInterval(()=>go(cu
 sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);clearInterval(auto)}if(e.key==='ArrowLeft'){go(cur-1);clearInterval(auto)}});
 
 /* reviews placeholders */
-const RV=[{"n": "Faryal", "p": "100-Day Challenge", "t": "14 lbs lost", "q": "This challenge helped me build healthy habits that I can actually stick to. Small, consistent changes really do make a big difference!"}, {"n": "Mohsin", "p": "Dietitian Hamda", "t": "Almost 11 kg in 3.5 months", "q": "Every diet plan was designed around my favorite foods, so it never felt restrictive, boring, or difficult to follow."}, {"n": "Sadia", "p": "Coach Sana", "t": "Stronger and more toned", "q": "My body is much more toned, and people keep complimenting me. I feel stronger, more energetic, and I haven't been sick once."}, {"n": "Client", "p": "Coach Sana", "t": "74 kg → 64 kg", "q": "With her proper training and motivation, I transformed from 74 kg to 64 kg and lost 4 inches."}, {"n": "Adeela", "p": "100-Day Challenge", "t": "9.5 kg in 60 days", "q": "10 mint bhi walk nhi hoti thi. Ab me daily non stop 1 ghnta walk kr leti hun or thakawat bhi nhi feel hoti."}, {"n": "Client", "p": "Coach Sana", "t": "6 kg in 2.5 months", "q": "I've lost 6 kgs till yet and I am so happy n satisfied with the weight loss."}, {"n": "Jawaria", "p": "3-month coaching", "t": "Old clothes fit again", "q": "Everyone's saying to me now, you lost so much. My old small size clothes are fitting me now."}, {"n": "Neha", "p": "Get Fit Together", "t": "Close to 10 lbs", "q": "I saw 136.6 lbs today and couldn't believe it. Close to losing 10 lbs!"}];
+const RV=[{"n": "Faryal", "p": "100-Day Challenge", "t": "14 lbs lost", "q": "This challenge helped me build healthy habits that I can actually stick to. I lost 14 lbs and lots of inches, learned to eat balanced meals, increased my daily movement to 10,000 steps, and became much more consistent with my water intake.\n\nThe coaches and the group kept me motivated throughout the challenge, and sharing pictures of my meals was the best way to stay accountable.\n\nI highly recommend it to anyone looking for a sustainable lifestyle change. Small, consistent changes really do make a big difference!"}, {"n": "Mohsin", "p": "Coached by Dietitian Hamda", "t": "Almost 11 kg in 3.5 months", "q": "I had an amazing experience with you, Dietitian Hamda. The best part was that every diet plan was designed around considering my favorite foods, so it never felt restrictive, boring, or difficult to follow.\n\nThroughout this journey, I learned how to manage my portion sizes, improved my hydration habits, and started feeling much more active and energetic.\n\nWith your expert guidance and continuous encouragement, I successfully lost almost 11 kg in just 3.5 months. Thank you for helping me to achieve this important milestone on the way to my ultimate goal. The journey is still ongoing, and I'm confident that with your very professional diet plans and guidance, I'll reach my target weight very soon."}, {"n": "Sadia", "p": "Strength training with Coach Sana", "t": "Stronger and more toned", "q": "I've been training with Sana for the past 2.5 months, doing strength training sessions three times a week. While I haven't lost much weight, the changes in my body have been amazing. My body is much more toned, and people keep complimenting me. Most importantly, I feel stronger, more energetic, and I haven't been sick once during this time.\n\nI'm really happy with my progress and highly recommend her to anyone looking to build strength and feel healthier."}, {"n": "Client", "p": "Coached by Coach Sana", "t": "74 kg → 64 kg", "q": "I'm deeply grateful to my instructor, Sana, for her dedication, support, and guidance throughout my fitness journey. With her proper training and motivation, I transformed from 74 kg to 64 kg and lost 4 inches, and this progress is a true reflection of her coaching impact. Her encouragement and expertise made this journey possible, and I sincerely appreciate all the effort she has put into helping me become healthier and more confident. I am still working under her guidance to reach my goal weight. Thank you, Sana!"}, {"n": "Adeela", "p": "100-Day Challenge", "t": "9.5 kg in 60 days", "q": "Mene apni journey 1st June se start ki thi. Us se pehle bht se issue the: diabetes, fatty liver, headache, vomiting and asthma. In maslon k sath sath bht lazy rehti thi, sara din kionke kuch hota hi nhi tha.\n\n1st June se walk start ki nd healthy khana shuru kia, lekin woh bhi mushkil tha kionke walk nhi hoti thi. 10 mint bhi 4000 steps mar mar k krti thi. Roz sochti thi chorh dun, nahi ho rha, lekin nhi chorha.\n\nAhista ahista walk increase ki or ab me daily non stop 1 ghnta walk kr leti hun or thakawat bhi nhi feel hoti. Or yeh sab Dietitian Hamda, Tehreem Khan nd Coach Sana ki vjha se hua.\n\nAb mera 60 days me 9.5 kg weight reduce ho gya he, or diabetes control he, 135 se above nhi hoti. I feel healthy, fresh every time."}, {"n": "Client", "p": "TSK Diet with Coach Sana", "t": "6 kg in 2.5 months", "q": "It's been 2 and half month with TSK Diet and Coach Sana. When I started my journey I was 74 kgs. I've lost 6 kgs till yet and I am so happy n satisfied with the weight loss.\n\nCoach Sana is the most humble and so cooperative and help u in the best possible ways. I would love to continue until I reach my target."}, {"n": "Jawaria", "p": "3-month coaching", "t": "Old clothes fit again", "q": "There is a difference because everyone's saying to me now, you lost so much, lol. I can tell myself as well, my old small size clothes are fitting me now."}, {"n": "Neha", "p": "Get Fit Together", "t": "Close to 10 lbs", "q": "I'm gooddd, my diet's going good too. I saw 136.6 lbs today and couldn't believe it. Close to losing 10 lbs!"}];
 const star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
-$('#rgrid').innerHTML=RV.map((r,i)=>`<article class="rc rv" style="--k:${i}"><span class="rtag">${esc(r.t)}</span><q>${esc(r.q)}</q><div class="who"><span class="av">${esc(r.n==='Client'?'TSK':r.n[0])}</span><div><b>${esc(r.n==='Client'?'TSK client':r.n)}</b><span>${esc(r.p)}</span></div></div></article>`).join('');
+$('#rgrid').innerHTML=RV.map((r,i)=>`<article class="rc" aria-label="Review ${i+1} of ${RV.length}"><span class="rtag">${esc(r.t)}</span><q>${esc(r.q)}</q><div class="who"><span class="av">${esc(r.n==='Client'?'TSK':r.n[0])}</span><div><b>${esc(r.n==='Client'?'TSK client':r.n)}</b><span>${esc(r.p)}</span></div></div></article>`).join('');
 
+
+/* reviews swipe carousel */
+{const tr=$('#rgrid'),cs=[...tr.querySelectorAll('.rc')];let cur=0,auto,touched=false;
+ $('#rdots').innerHTML=cs.map((_,i)=>`<button aria-label="Go to review ${i+1}" data-rd="${i}"></button>`).join('');
+ const center=c=>c.offsetLeft+c.offsetWidth/2-tr.clientWidth/2;
+ const go=i=>{cur=(i+cs.length)%cs.length;tr.scrollTo({left:center(cs[cur]),behavior:RM?'auto':'smooth'})};
+ const fx=()=>{const mid=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;cs.forEach((c,i)=>{const cc=c.offsetLeft+c.offsetWidth/2,d=(cc-mid)/c.offsetWidth,a=Math.min(Math.abs(d),1.4);if(Math.abs(cc-mid)<bd){bd=Math.abs(cc-mid);best=i}
+   if(!RM)c.style.transform=`scale(${1-a*.12}) rotate(${Math.max(-1,Math.min(1,d))*4}deg) translateY(${a*14}px)`;c.style.opacity=String(1-Math.min(a,1)*.45)});
+  cur=best;cs.forEach((c,i)=>c.classList.toggle('act',i===best));$$('[data-rd]').forEach((d,i)=>d.classList.toggle('on',i===best))};
+ tr.addEventListener('scroll',()=>requestAnimationFrame(fx),{passive:true});addEventListener('resize',fx);fx();
+ const stop=()=>{touched=true;clearInterval(auto)};['pointerdown','wheel','focusin','touchstart'].forEach(e=>tr.addEventListener(e,stop,{passive:true}));
+ const start=()=>{if(RM||touched)return;clearInterval(auto);auto=setInterval(()=>go(cur+1),4500)};
+ new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():clearInterval(auto)),{threshold:.3}).observe(tr);
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-rv],[data-rd]');if(!b)return;stop();b.dataset.rv?go(cur+ +b.dataset.rv):go(+b.dataset.rd)});
+ // mouse drag on desktop
+ let dn=false,sx=0,sl=0;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=tr.scrollLeft;tr.style.scrollSnapType='none'});
+ addEventListener('pointermove',e=>{if(dn)tr.scrollLeft=sl-(e.clientX-sx)});
+ addEventListener('pointerup',()=>{if(!dn)return;dn=false;tr.style.scrollSnapType='';const mid=tr.scrollLeft+tr.clientWidth/2;let b=0,bd=1e9;cs.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;b=i}});go(b)});
+ requestAnimationFrame(()=>{tr.scrollLeft=center(cs[0]);fx()});
+}
 /* phases inside How it works */
 const PH=[['Pre','Deep-Dive Assessment','3 to 5 days studying your habits, sleep, stress and routine.'],['01','Kickstart','Build a daily routine and timetable you can actually follow.'],['02','Sleep & Supplements','Repair your sleep and add only the supplements your body needs.'],['03','Gut Cleansing','Reduce bloating and get your digestion working properly.'],['04','Stress & Cortisol Recovery','Calm the stress hormones that hold on to belly fat.'],['05','Anti-Inflammatory','Reduce inflammation, puffiness and that heavy, tired feeling.'],['06','Strength & Stamina','Build muscle and energy so your body burns more, naturally.'],['07','Detox','Support your body\'s natural cleansing through food and habits.'],['08','Metabolic Mastery','Get your metabolism working for you, not against you.'],['09','Fat Loss Acceleration','Target stubborn fat once your body is ready to let go.'],['10','Consolidation','Lock in your results and habits for life.']];
 $('#plist').innerHTML=PH.map((p,i)=>`<button class="pb2" role="tab" data-ph="${i}" aria-selected="false">${p[0]==='Pre'?'Pre-phase':p[0]+' · '+esc(p[1])}</button>`).join('');
