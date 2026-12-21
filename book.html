@@ -137,12 +137,58 @@ main{max-width:640px;margin:0 auto;padding:26px 18px 120px}
 @media(max-width:420px){.opts.two{grid-template-columns:1fr 1fr}.call .hd{flex-direction:column}.call .pr{text-align:left}}
 </style>
 
+<style>
+/* motion layer */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){background:var(--mint);left:-14vmax;top:-12vmax}
+.bgfx i:nth-child(2){background:var(--lav);right:-16vmax;bottom:-14vmax;animation-duration:22s;animation-delay:-6s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.prog i{position:relative;overflow:hidden}.prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(195,229,221,.9),transparent);animation:sheen 1.8s ease-in-out infinite;transform:translateX(-100%)}
+@keyframes sheen{to{transform:translateX(100%)}}
+.card.fw{animation:inR .55s cubic-bezier(.2,.8,.2,1)}.card.bw{animation:inL .55s cubic-bezier(.2,.8,.2,1)}
+.card.out.fw,.card.out{animation:outL .22s ease-in forwards}.card.out.bw{animation:outR .22s ease-in forwards}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}}@keyframes inL{from{opacity:0;transform:translateX(-40px)}}
+@keyframes outL{to{opacity:0;transform:translateX(-36px)}}@keyframes outR{to{opacity:0;transform:translateX(36px)}}
+.kick{display:inline-block;animation:kin .5s .05s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes kin{from{opacity:0;transform:translateY(8px);letter-spacing:.12em}}
+.w{display:inline-block;animation:wup .6s cubic-bezier(.2,.85,.2,1) backwards;animation-delay:calc(var(--i)*45ms + 80ms)}
+@keyframes wup{from{opacity:0;transform:translateY(.55em) rotate(3deg);filter:blur(4px)}}
+.sub{animation:fadeup .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.3s}
+.st8{animation:fadeup .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*65ms + 260ms)}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.opt{position:relative;overflow:hidden}
+.opt:active{transform:scale(.98)}
+.opt.on{animation:pick .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pick{40%{transform:scale(1.025)}}
+.opt.on .bx{animation:bxpop .4s cubic-bezier(.3,1.7,.5,1)}
+@keyframes bxpop{from{transform:scale(.4)}}
+.rip{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--mint);transform:translate(-50%,-50%) scale(0);opacity:.7;pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(40);opacity:0}}
+.inp{transition:box-shadow .2s,transform .2s}.inp:focus{transform:translateY(-1px)}
+.err:not(:empty){animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.next .ar{animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.plan::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 1.4s .7s ease-out forwards}
+@keyframes shine{to{transform:translateX(120%)}}
+.call .rec{animation:recp 2.4s ease-in-out infinite}
+@keyframes recp{50%{transform:translateY(-3px)}}
+.agenda li{animation:fadeup .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j)*90ms + var(--base,500ms))}
+.tick{position:relative}
+.conf{position:fixed;top:30%;left:50%;width:9px;height:14px;border-radius:3px;pointer-events:none;z-index:20;animation:conf 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes conf{0%{transform:translate(-50%,0) rotate(0)}100%{transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.bgfx i,.prog i::after,.next .ar,.call .rec{animation:none}}
+</style>
+<div class="bgfx" aria-hidden="true"><i></i><i></i></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WA='923427095503';
-const A={name:'',gender:'',age:'',phone:'',wa:'',same:true,hU:'cm',h:'',ft:'',inch:'',wU:'kg',w:'',goal:'',tries:'',stops:[],med:[],support:'',budget:'',start:'',call:'',time:''};
+// Google Sheet web app URL (Apps Script deployment). Leave empty to turn saving off.
+const SHEET_URL='';
+const A={id:(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase(),name:'',gender:'',age:'',phone:'',wa:'',same:true,hU:'cm',h:'',ft:'',inch:'',wU:'kg',w:'',goal:'',tries:'',stops:[],med:[],support:'',budget:'',start:'',call:'',time:''};
 const GOALS=['Fat loss / weight loss','Belly fat and stubborn fat','Postpartum weight loss','PCOS and hormonal balance','Thyroid','Diabetes, insulin resistance and pre-diabetes','Gut health and bloating','Low energy, poor sleep and stress','Muscle gain and strength','Restarting after falling off track','General health and lifestyle'];
 const ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const first=()=>esc((A.name||'').trim().split(/\s+/)[0]||'there');
@@ -156,7 +202,7 @@ const bmiCat=b=>b<18.5?['Underweight','Below the healthy range']:b<23?['Healthy 
 const opt=(key,v,b,s,multi)=>{const on=multi?A[key].includes(v):A[key]===v;return`<button type="button" class="opt ${on?'on':''}" data-k="${key}" data-v="${esc(v)}" ${multi?'data-m="1"':''} aria-pressed="${on}"><span class="bx"></span><span><b>${esc(b||v)}</b>${s?`<small>${esc(s)}</small>`:''}</span></button>`};
 const STEPS=[
  {id:'intro',noProg:true,btn:"Let's start",render:()=>`<div class="intro"><span class="kick">TSK Diet · Book a Call</span><h1 class="big">Let's find the right call for you.</h1><p class="sub">Answer a few short questions. At the end you'll see which program fits your goal, what your call will cover, and who it's with, before you book anything.</p>
-  <div class="lst"><div><span>01</span><p>Your details and body numbers</p></div><div><span>02</span><p>A few questions about your goal and routine</p></div><div><span>03</span><p>Your suggested program and call, then book</p></div></div><span class="time">⏱ About 2 minutes</span></div>`},
+  <div class="lst"><div><span>01</span><p>Your details and body numbers</p></div><div><span>02</span><p>A few questions about your goal and routine</p></div><div><span>03</span><p>Your suggested program and call, then book</p></div></div><span class="time">⏱ About 2 minutes</span><p class="note" style="margin-top:16px">By continuing, you agree that TSK Diet can save your answers to prepare your call.</p></div>`},
  {id:'name',q:"First, what's your name?",render:()=>`<div class="field"><label for="f-name">Full name</label><input class="inp" id="f-name" autocomplete="name" value="${esc(A.name)}" placeholder="e.g. Ayesha Khan"></div>`,
   save:()=>{A.name=$('#f-name').value.trim()},ok:()=>A.name.length>1||'Please add your name.'},
  {id:'gender',q:()=>`Nice to meet you, ${first()}. Are you…`,sub:'This helps us suggest the right dietitian and fee.',auto:true,render:()=>`<div class="opts two">${opt('gender','Female')}${opt('gender','Male')}</div>`,ok:()=>!!A.gender||'Please choose one.'},
@@ -240,6 +286,29 @@ function message(){const r=rec(),name=r.prog==='challenge'?r.ch:PROGS[r.prog].na
 function doneHTML(){const url=`https://wa.me/${WA}?text=${encodeURIComponent(message())}`;
  return`<div class="done"><div class="tick"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#c3e5dd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 class="q">One last tap, ${first()}</h1><p class="sub" style="max-width:44ch;margin:10px auto 0">Send your answers to our team on WhatsApp. We'll confirm your ${A.call==='dr'?'meeting with Dr. Tehreem':'call'} and your exact time.</p><a class="wa" id="sendwa" href="${url}">Send on WhatsApp<span class="ar">${ARR}</span></a><p class="note">Or message us at +92 342 7095503</p><p class="note"><a href="./" style="color:var(--ink)">Back to the website</a></p></div>`}
 
+/* ---------- save to Google Sheet ---------- */
+function saveLead(status){if(!SHEET_URL)return;const r=rec(),b=bmi(),prog=r.prog==='challenge'?r.ch:PROGS[r.prog].name,cn=c=>c==='dr'?'Dr. Tehreem (PKR 6,000)':c==='diet'?'TSK dietitian ('+dietFee()+')':'';
+ const d={id:A.id,status,name:A.name,gender:A.gender,age:A.age,phone:A.phone,wa:A.wa,height:Math.round(hcm()),weight:wkg().toFixed(1),bmi:b?b.toFixed(1):'',goal:A.goal,tries:A.tries,stops:A.stops.join(', '),med:A.med.join(', '),support:({personal:'Dr. Tehreem personally',team:'Daily team coaching',challenge:'100-day challenge',community:'Affordable start'})[A.support]||'',budget:A.budget,start:A.start,program:prog,suggestedCall:cn(r.callRec),call:cn(A.call),time:A.time};
+ try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(d),keepalive:true}).catch(()=>{})}catch(e){}}
+
+/* ---------- motion helpers ---------- */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function words(el){if(!el||RM)return;let k=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{const sp=document.createElement('span');sp.className='w';sp.style.setProperty('--i',k++);sp.textContent=t;f.appendChild(sp)}});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('w'))walk(c)})};walk(el)}
+function decorate(){const c=main.querySelector('.card');if(!c)return;
+ c.querySelectorAll('h1,h2').forEach(words);
+ [...c.querySelectorAll('.opt,.field,.chk,.lst>div,.time,.plan,.why,.alt,.sec h4,.call,.sum,.unit,.done .wa,.note,.bmi')].forEach((e,n)=>{e.classList.add('st8');e.style.setProperty('--i',n)});
+ c.querySelectorAll('.why li').forEach((e,n)=>{e.classList.add('st8');e.style.setProperty('--i',n+3)});
+ c.querySelectorAll('.call').forEach((cl,ci)=>cl.querySelectorAll('.agenda li').forEach((li,n)=>{li.style.setProperty('--j',n);li.style.setProperty('--base',(700+ci*250)+'ms')}));
+ c.querySelectorAll('.sum>div').forEach((e,n)=>{e.classList.add('st8');e.style.setProperty('--i',n+1)});
+ animBmi()}
+let lastB=0,lastPos=0;
+function animBmi(){const box=main.querySelector('.bmi');if(!box)return;const v=box.querySelector('.v'),m=box.querySelector('.scale i'),to=+v.textContent,pos=parseFloat(m.style.left);
+ if(RM){lastB=to;lastPos=pos;return}
+ m.style.left=lastPos+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.left=pos+'%'}));
+ const from=lastB||Math.max(10,to-8),t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/700),e=1-Math.pow(1-p,3);v.textContent=(from+(to-from)*e).toFixed(1);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);lastB=to;lastPos=pos}
+function ripple(el,e){if(RM)return;const r=el.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';el.appendChild(d);setTimeout(()=>d.remove(),650)}
+function confetti(){if(RM)return;const cols=['#c3e5dd','#e3cdf5','#111214','#d9eee8'];for(let n=0;n<34;n++){const d=document.createElement('i');d.className='conf';d.style.background=cols[n%4];d.style.setProperty('--x',(Math.random()*360-180)+'px');d.style.setProperty('--y',(Math.random()*380+120)+'px');d.style.setProperty('--r',(Math.random()*720-360)+'deg');d.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}}
+
 /* ---------- engine ---------- */
 let i=0;const main=$('#main'),nx=$('#next'),bk=$('#back'),ft=$('#foot');
 const counted=STEPS.filter(s=>!s.noProg).length;
@@ -249,27 +318,29 @@ function draw(dir){const s=STEPS[i];
  $('#bar').style.width=(s.id==='intro'?0:s.id==='done'?100:Math.min(100,(STEPS.slice(0,i).filter(x=>!x.noProg).length/(counted+2))*100+6))+'%';
  bk.hidden=i===0||s.id==='done';
  const q=typeof s.q==='function'?s.q():s.q;
- main.innerHTML=`<section class="card">${q?`<span class="kick">${s.id==='result'||s.id==='review'?'':'Question '+idx}</span><h1 class="q">${q}</h1>${s.sub?`<p class="sub">${s.sub}</p>`:''}`:''}${s.render()}<p class="err" id="err" role="alert"></p></section>`;
+ main.innerHTML=`<section class="card ${dir<0?'bw':'fw'}">${q?`<span class="kick">${s.id==='result'||s.id==='review'?'':'Question '+idx}</span><h1 class="q">${q}</h1>${s.sub?`<p class="sub">${s.sub}</p>`:''}`:''}${s.render()}<p class="err" id="err" role="alert"></p></section>`;
+ decorate();if(s.id==='done')confetti();
  ft.hidden=s.id==='done';nx.firstChild.textContent=s.btn||'Continue';
  $('#hint').style.display=matchMedia('(hover:hover)').matches&&!['result','review','done'].includes(s.id)?'':'none';
  scrollTo({top:0,behavior:dir?'smooth':'auto'});
  const f=main.querySelector('input:not([type=checkbox])');if(f&&matchMedia('(hover:hover)').matches)f.focus();
- if(s.id==='done')$('#sendwa').addEventListener('click',()=>{try{localStorage.removeItem('tsk-book')}catch(e){}});
+ if(s.id==='result')saveLead('Saw their plan');
+ if(s.id==='done'){saveLead('Confirmed booking');$('#sendwa').addEventListener('click',()=>{saveLead('Sent on WhatsApp');try{localStorage.removeItem('tsk-book')}catch(e){}})}
  try{localStorage.setItem('tsk-book',JSON.stringify({A,i}))}catch(e){}}
 function go(d){const s=STEPS[i];if(d>0){s.save&&s.save();const r=s.ok?s.ok():true;if(r!==true){$('#err').textContent=r;return}}
- const c=main.querySelector('.card');if(c){c.classList.add('out');setTimeout(()=>{i=Math.max(0,Math.min(STEPS.length-1,i+d));draw(d)},200)}}
+ const c=main.querySelector('.card');if(c){c.classList.remove('fw','bw');c.classList.add('out',d<0?'bw':'fw');setTimeout(()=>{i=Math.max(0,Math.min(STEPS.length-1,i+d));draw(d)},210)}}
 nx.addEventListener('click',()=>go(1));bk.addEventListener('click',()=>{STEPS[i].save&&STEPS[i].save();go(-1)});
 addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!['result','review','done'].includes(STEPS[i].id)&&e.target.tagName!=='BUTTON'){e.preventDefault();go(1)}});
 main.addEventListener('click',e=>{const o=e.target.closest('.opt');
- if(o){const k=o.dataset.k,v=o.dataset.v;
+ if(o){ripple(o,e);const k=o.dataset.k,v=o.dataset.v;
   if(o.dataset.m){let a=A[k];if(v==='None of these')a=a.includes(v)?[]:[v];else{a=a.filter(x=>x!=='None of these');a=a.includes(v)?a.filter(x=>x!==v):[...a,v]}A[k]=a;
    $$(`.opt[data-k="${k}"]`).forEach(x=>{const on=A[k].includes(x.dataset.v);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
   else{A[k]=v;$$(`.opt[data-k="${k}"]`).forEach(x=>{x.classList.toggle('on',x===o);x.setAttribute('aria-pressed',x===o)});if(STEPS[i].auto)setTimeout(()=>go(1),260)}
   $('#err').textContent='';return}
- const c=e.target.closest('.call');if(c){if(e.target.closest('a'))return;A.call=c.dataset.call;$$('.call').forEach(x=>{const on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.querySelector('.pick').lastChild.textContent=on?'Selected':'Choose this call'});$('#err').textContent='';return}
+ const c=e.target.closest('.call');if(c){if(e.target.closest("a"))return;A.call=c.dataset.call;$$('.call').forEach(x=>{const on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.querySelector('.pick').lastChild.textContent=on?'Selected':'Choose this call'});$('#err').textContent='';return}
  const hu=e.target.closest('[data-hu]');if(hu){saveBody();A.hU=hu.dataset.hu;draw();return}
  const wu=e.target.closest('[data-wu]');if(wu){saveBody();if(A.w){A.w=wu.dataset.wu==='lbs'&&A.wU==='kg'?(A.w*2.2046).toFixed(1):wu.dataset.wu==='kg'&&A.wU==='lbs'?(A.w*0.4536).toFixed(1):A.w}A.wU=wu.dataset.wu;draw();return}});
-main.addEventListener('input',e=>{if(e.target.id==='f-same')return;if(['f-h','f-ft','f-in','f-w'].includes(e.target.id)){saveBody();$('#bmi-out').innerHTML=bmiBox(bmi())}});
+main.addEventListener('input',e=>{if(e.target.id==='f-same')return;if(['f-h','f-ft','f-in','f-w'].includes(e.target.id)){saveBody();$('#bmi-out').innerHTML=bmiBox(bmi());animBmi()}});
 main.addEventListener('change',e=>{if(e.target.id==='f-same'){A.same=e.target.checked;$('#wa-f').hidden=A.same}});
 // resume where they left off
 try{const s=JSON.parse(localStorage.getItem('tsk-book'));if(s&&s.A&&s.i>0&&s.i<STEPS.length-1){Object.assign(A,s.A);i=Math.min(s.i,STEPS.findIndex(x=>x.id==='result'))}}catch(e){}
