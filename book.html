@@ -192,7 +192,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const WA='923427095503';
 // Google Sheet web app URL (Apps Script deployment). Leave empty to turn saving off.
 const SHEET_URL='';
-const A={id:(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase(),name:'',gender:'',age:'',phone:'',wa:'',same:true,hU:'cm',h:'',ft:'',inch:'',wU:'kg',w:'',goal:'',tries:'',stops:[],med:[],support:'',budget:'',start:'',call:'',time:''};
+const A={id:(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase(),name:'',gender:'',age:'',phone:'',wa:'',same:true,hU:'cm',h:'',ft:'',inch:'',wU:'kg',w:'',goals:[],tries:'',stops:[],med:[],support:'',budget:'',start:'',call:'',time:''};
 const GOALS=['Fat loss / weight loss','Belly fat and stubborn fat','Postpartum weight loss','PCOS and hormonal balance','Thyroid','Diabetes, insulin resistance and pre-diabetes','Gut health and bloating','Low energy, poor sleep and stress','Muscle gain and strength','Restarting after falling off track','General health and lifestyle'];
 const ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const first=()=>esc((A.name||'').trim().split(/\s+/)[0]||'there');
@@ -219,7 +219,7 @@ const STEPS=[
   ok:()=>{const r=/^[+\d][\d\s-]{8,}$/;return !r.test(A.phone)?'Please add a phone number we can reach.':!r.test(A.wa)?'Please add your WhatsApp number.':true}},
  {id:'body',q:'Your height and weight',sub:'Rough numbers are fine.',render:bodyHTML,save:saveBody,
   ok:()=>{const h=hcm(),w=wkg();return h<100||h>230?'Please check your height.':w<25||w>300?'Please check your weight.':true}},
- {id:'goal',q:"What's your main goal right now?",auto:true,render:()=>`<div class="opts">${GOALS.map(g=>opt('goal',g)).join('')}</div>`,ok:()=>!!A.goal||'Please choose your main goal.'},
+ {id:'goal',q:'What are your goals right now?',sub:'Choose all that apply.',render:()=>`<div class="opts multi">${GOALS.map(g=>opt('goals',g,'','',true)).join('')}</div>`,ok:()=>A.goals.length>0||'Please choose at least one goal.'},
  {id:'tries',q:'How many times have you started a diet and stopped?',auto:true,render:()=>`<div class="opts">${opt('tries','This is my first real try')}${opt('tries','2 to 3 times')}${opt('tries','More times than I can count')}</div>`,ok:()=>!!A.tries||'Please choose one.'},
  {id:'stops',q:'What usually makes you stop?',sub:'Choose all that apply.',render:()=>`<div class="opts multi">${['My schedule gets too busy','Family meals and dawats','Cravings and hunger','I see no results and lose hope','No one checks on me','Health issues or low energy'].map(v=>opt('stops',v,'','',true)).join('')}</div>`,ok:()=>A.stops.length>0||'Please choose at least one.'},
  {id:'med',q:'Do any of these apply to you?',sub:'Choose all that apply. This keeps your plan safe.',render:()=>`<div class="opts multi">${['PCOS','Thyroid','Diabetes or insulin resistance','Pregnant or breastfeeding','Other condition under treatment','None of these'].map(v=>opt('med',v,'','',true)).join('')}</div>`,ok:()=>A.med.length>0||'Please choose at least one, or "None of these".'},
@@ -252,14 +252,14 @@ function rec(){
  else if(A.support==='team'){prog='challenge'}
  else prog='challenge';
  let ch='Consistency Challenge';
- if(prog==='challenge'){if(A.goal==='Restarting after falling off track'||many)ch='Comeback Challenge';else if(A.goal==='Belly fat and stubborn fat'||A.goal==='Muscle gain and strength'||A.stops.includes('I see no results and lose hope'))ch='Build & Burn Challenge'}
+ if(prog==='challenge'){if(A.goals.includes('Restarting after falling off track')||many)ch='Comeback Challenge';else if(A.goals.includes('Belly fat and stubborn fat')||A.goals.includes('Muscle gain and strength')||A.stops.includes('I see no results and lose hope'))ch='Build & Burn Challenge'}
  if(A.stops.includes('My schedule gets too busy'))why.push('A busy schedule is your main barrier, so we start with a routine and timetable that fit your day.');
  if(A.stops.includes('No one checks on me'))why.push('You do better with accountability, so regular check-ins are part of your plan.');
  if(A.stops.includes('Family meals and dawats'))why.push('Desi food stays on your plate. We plan around family meals and dawats.');
  if(A.stops.includes('Cravings and hunger'))why.push('We fix cravings with protein, fibre and sleep, not willpower.');
  if(many)why.push("You've started many times. This time we fix consistency first, so it sticks.");
  if(medFlags.length&&!A.med.includes('None of these'))why.push(`You mentioned ${medFlags.join(', ')}. Your plan has to account for this${complex?', which is why Dr. Tehreem should see you herself':''}.`);
- if(!why.length)why.push(`Your goal is ${A.goal.toLowerCase()}, and your plan is built around it from day one.`);
+ if(!why.length)why.push(`Your plan is built around your ${A.goals.length>1?'goals':'goal'} from day one: ${A.goals.join(', ').toLowerCase()}.`);
  const callRec=(prog==='premium'||complex)?'dr':'diet';
  return{prog,ch,why:why.slice(0,4),callRec,explore};
 }
@@ -282,17 +282,17 @@ function resultHTML(){const r=rec(),P=PROGS[r.prog];if(!A.call)A.call=r.callRec;
  ${r.explore||r.prog==='gft'?`<div class="alt">Just exploring? You don't have to book yet. <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Assalam o Alaikum, I'd like to know more about ${name}.`)}">Ask us about ${esc(name)} on WhatsApp</a>.</div>`:''}
  <div class="sec"><h4>Choose your call. Here's exactly what happens on each.</h4><div class="calls">${callsHTML(r)}</div></div></div>`}
 function reviewHTML(){const r=rec(),name=r.prog==='challenge'?r.ch:PROGS[r.prog].name,call=A.call==='dr'?'Deep-Dive Zoom Meeting with Dr. Tehreem · PKR 6,000':`Discovery Call with a TSK dietitian · ${dietFee()}`,b=bmi();
- return`<span class="kick">Almost done</span><h1 class="q">Check your details, ${first()}</h1><div class="sum">${[['Call',call],['Suggested program',name],['Preferred time',A.time+' (Pakistan time)'],['Name',A.name],['Gender, age',A.gender+', '+A.age],['WhatsApp',A.wa],['Height, weight',`${Math.round(hcm())} cm, ${wkg().toFixed(1)} kg`],['BMI',b?b.toFixed(1):'-'],['Main goal',A.goal]].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+ return`<span class="kick">Almost done</span><h1 class="q">Check your details, ${first()}</h1><div class="sum">${[['Call',call],['Suggested program',name],['Preferred time',A.time+' (Pakistan time)'],['Name',A.name],['Gender, age',A.gender+', '+A.age],['WhatsApp',A.wa],['Height, weight',`${Math.round(hcm())} cm, ${wkg().toFixed(1)} kg`],['BMI',b?b.toFixed(1):'-'],[A.goals.length>1?'Goals':'Goal',A.goals.join(', ')]].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
  <label class="chk" style="margin-top:18px"><input type="checkbox" id="f-ok"> I agree that TSK Diet can use these answers to prepare my call and contact me on WhatsApp.</label>
  <p class="note">${A.call==='dr'?'Your PKR 6,000 meeting fee is confirmed by our team on WhatsApp before your slot is booked.':(female()?'Your discovery call is free.':'Your PKR 2,500 call fee is confirmed by our team on WhatsApp before your slot is booked.')}</p>`}
 function message(){const r=rec(),name=r.prog==='challenge'?r.ch:PROGS[r.prog].name,b=bmi();
- return [`Assalam o Alaikum, I'd like to book a call.`,``,`Call: ${A.call==='dr'?'Deep-Dive Zoom Meeting with Dr. Tehreem (PKR 6,000)':'Discovery Call with a TSK dietitian ('+dietFee()+')'}`,`Preferred time: ${A.time} (Pakistan time)`,`Suggested program: ${name}`,``,`Name: ${A.name}`,`Gender: ${A.gender}`,`Age: ${A.age}`,`Phone: ${A.phone}`,`WhatsApp: ${A.wa}`,`Height: ${Math.round(hcm())} cm`,`Weight: ${wkg().toFixed(1)} kg`,`BMI: ${b?b.toFixed(1):'-'}`,`Main goal: ${A.goal}`,`Diet attempts: ${A.tries}`,`What makes me stop: ${A.stops.join(', ')}`,`Health: ${A.med.join(', ')}`,`Support wanted: ${({personal:'Dr. Tehreem personally',team:'Daily team coaching',challenge:'100-day challenge',community:'Affordable start'})[A.support]}`,`Budget: ${A.budget}`,`Start: ${A.start}`].join('\n')}
+ return [`Assalam o Alaikum, I'd like to book a call.`,``,`Call: ${A.call==='dr'?'Deep-Dive Zoom Meeting with Dr. Tehreem (PKR 6,000)':'Discovery Call with a TSK dietitian ('+dietFee()+')'}`,`Preferred time: ${A.time} (Pakistan time)`,`Suggested program: ${name}`,``,`Name: ${A.name}`,`Gender: ${A.gender}`,`Age: ${A.age}`,`Phone: ${A.phone}`,`WhatsApp: ${A.wa}`,`Height: ${Math.round(hcm())} cm`,`Weight: ${wkg().toFixed(1)} kg`,`BMI: ${b?b.toFixed(1):'-'}`,`Goals: ${A.goals.join(', ')}`,`Diet attempts: ${A.tries}`,`What makes me stop: ${A.stops.join(', ')}`,`Health: ${A.med.join(', ')}`,`Support wanted: ${({personal:'Dr. Tehreem personally',team:'Daily team coaching',challenge:'100-day challenge',community:'Affordable start'})[A.support]}`,`Budget: ${A.budget}`,`Start: ${A.start}`].join('\n')}
 function doneHTML(){const url=`https://wa.me/${WA}?text=${encodeURIComponent(message())}`;
  return`<div class="done"><div class="tick"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#c3e5dd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 class="q">One last tap, ${first()}</h1><p class="sub" style="max-width:44ch;margin:10px auto 0">Send your answers to our team on WhatsApp. We'll confirm your ${A.call==='dr'?'meeting with Dr. Tehreem':'call'} and your exact time.</p><a class="wa" id="sendwa" href="${url}">Send on WhatsApp<span class="ar">${ARR}</span></a><p class="note">Or message us at +92 342 7095503</p><p class="note"><a href="./" style="color:var(--ink)">Back to the website</a></p></div>`}
 
 /* ---------- save to Google Sheet ---------- */
 function saveLead(status){if(!SHEET_URL)return;const r=rec(),b=bmi(),prog=r.prog==='challenge'?r.ch:PROGS[r.prog].name,cn=c=>c==='dr'?'Dr. Tehreem (PKR 6,000)':c==='diet'?'TSK dietitian ('+dietFee()+')':'';
- const d={id:A.id,status,name:A.name,gender:A.gender,age:A.age,phone:A.phone,wa:A.wa,height:Math.round(hcm()),weight:wkg().toFixed(1),bmi:b?b.toFixed(1):'',goal:A.goal,tries:A.tries,stops:A.stops.join(', '),med:A.med.join(', '),support:({personal:'Dr. Tehreem personally',team:'Daily team coaching',challenge:'100-day challenge',community:'Affordable start'})[A.support]||'',budget:A.budget,start:A.start,program:prog,suggestedCall:cn(r.callRec),call:cn(A.call),time:A.time};
+ const d={id:A.id,status,name:A.name,gender:A.gender,age:A.age,phone:A.phone,wa:A.wa,height:Math.round(hcm()),weight:wkg().toFixed(1),bmi:b?b.toFixed(1):'',goal:A.goals.join(', '),tries:A.tries,stops:A.stops.join(', '),med:A.med.join(', '),support:({personal:'Dr. Tehreem personally',team:'Daily team coaching',challenge:'100-day challenge',community:'Affordable start'})[A.support]||'',budget:A.budget,start:A.start,program:prog,suggestedCall:cn(r.callRec),call:cn(A.call),time:A.time};
  try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(d),keepalive:true}).catch(()=>{})}catch(e){}}
 
 /* ---------- motion helpers ---------- */
@@ -347,7 +347,7 @@ main.addEventListener('click',e=>{const o=e.target.closest('.opt');
 main.addEventListener('input',e=>{if(e.target.id==='f-same')return;if(['f-h','f-ft','f-in','f-w'].includes(e.target.id)){saveBody();$('#bmi-out').innerHTML=bmiBox(bmi());animBmi()}});
 main.addEventListener('change',e=>{if(e.target.id==='f-same'){A.same=e.target.checked;$('#wa-f').hidden=A.same}});
 // resume where they left off
-try{const s=JSON.parse(localStorage.getItem('tsk-book'));if(s&&s.A&&s.i>0&&s.i<STEPS.length-1){Object.assign(A,s.A);i=Math.min(s.i,STEPS.findIndex(x=>x.id==='result'))}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('tsk-book'));if(s&&s.A&&s.i>0&&s.i<STEPS.length-1){Object.assign(A,s.A);if(!Array.isArray(A.goals))A.goals=A.goal?[A.goal]:[];i=Math.min(s.i,STEPS.findIndex(x=>x.id==='result'))}}catch(e){}
 draw();
 }
 </script>

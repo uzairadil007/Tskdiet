@@ -6,7 +6,7 @@
  */
 const SHEET_NAME = 'Bookings';
 const HEADERS = ['ID', 'Last update', 'Status', 'Name', 'Gender', 'Age', 'Phone', 'WhatsApp',
-  'Height (cm)', 'Weight (kg)', 'BMI', 'Main goal', 'Diet attempts', 'What makes them stop',
+  'Height (cm)', 'Weight (kg)', 'BMI', 'Goals', 'Diet attempts', 'What makes them stop',
   'Health', 'Support wanted', 'Budget', 'Start', 'Suggested program', 'Suggested call',
   'Chosen call', 'Preferred time'];
 
