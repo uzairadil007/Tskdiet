@@ -184,7 +184,7 @@ footer a{font-weight:700;text-decoration:none;color:var(--ink)}
 
 <section class="price" id="join"><div class="wrap">
   <span class="eyebrow rv"><i></i>Join today</span>
-  <h2 class="rv" style="--d:.08s">Less than a cup of chai a day</h2>
+  <h2 class="rv" style="--d:.08s" id="punch">Just PKR 50 a day</h2>
   <div class="card rv" style="--d:.16s">
     <div class="tog" role="group" aria-label="Choose your region"><button class="on" data-r="pk">Pakistan</button><button data-r="intl">International</button></div>
     <div class="amt" id="amt">PKR 1,500<small>/ month</small></div>
@@ -230,6 +230,7 @@ document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',(
   a.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.2,1)'});
   a.innerHTML=PRICE[region][0]+'<small>/ month</small>';
   document.getElementById('sp').textContent=PRICE[region][1];
+  const h=document.getElementById('punch');h.textContent=region==='pk'?'Just PKR 50 a day':'Less than your Netflix subscription';h.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400});
   document.querySelector('.hero .cta .btn').firstChild.textContent='Join for '+(region==='pk'?'PKR 1,500':'$5')+' / month ';
 }));
 
