@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Join Get Fit Together | TSK Diet</title>
-<meta name="description" content="Join Get Fit Together, Dr. Tehreem Khan's weight-loss community. Live calls, live workouts, desi meal plans and a coach who keeps you on track. PKR 1,400/month.">
+<meta name="description" content="Join Get Fit Together, Dr. Tehreem Khan's weight-loss community. Live calls, live workouts, desi meal plans and a coach who keeps you on track. PKR 1,500/month.">
 <meta property="og:title" content="Join Get Fit Together | TSK Diet">
-<meta property="og:description" content="Fix the basics, burn the fat, together. Live calls with Dr. Tehreem, live workouts and desi meal plans for PKR 1,400/month.">
+<meta property="og:description" content="Fix the basics, burn the fat, together. Live calls with Dr. Tehreem, live workouts and desi meal plans for PKR 1,500/month.">
 <meta property="og:image" content="img/hero-cut.webp">
 <meta name="theme-color" content="#f4f4f5">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
@@ -184,7 +184,7 @@ footer a{font-weight:700;text-decoration:none;color:var(--ink)}
   </div>
   <p class="drag rv" style="--d:.3s">Drag to see the change <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
 
-  <div class="cta rv" style="--d:.36s"><a class="btn" href="#join" data-join>Join for PKR 1,400 / month <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  <div class="cta rv" style="--d:.36s"><a class="btn" href="#join" data-join>Join for PKR 1,500 / month <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   <div class="proof rv" style="--d:.42s"><span class="dots"><span></span><span></span><span></span></span><span>Join <b id="mem">12,800+</b> members already inside</span></div>
 </div></section>
 
@@ -218,7 +218,7 @@ footer a{font-weight:700;text-decoration:none;color:var(--ink)}
   <h2 class="rv" style="--d:.08s">Less than a cup of chai a day</h2>
   <div class="card rv" style="--d:.16s">
     <div class="tog" role="group" aria-label="Choose your region"><button class="on" data-r="pk">Pakistan</button><button data-r="intl">International</button></div>
-    <div class="amt" id="amt">PKR 1,400<small>/ month</small></div>
+    <div class="amt" id="amt">PKR 1,500<small>/ month</small></div>
     <p class="tl">Get Fit Together, the TSK Diet community</p>
     <ul>
       <li><i>✓</i>2 live calls a week with Dr. Tehreem</li>
@@ -238,15 +238,15 @@ footer a{font-weight:700;text-decoration:none;color:var(--ink)}
   <span>© <span id="yr">2026</span> TSK Diet · Made by <a href="https://www.jugaar.media" target="_blank" rel="noopener">jugaar.media</a></span>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#join" data-join>Join Get Fit Together <span class="p" id="sp">PKR 1,400/mo</span><span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#join" data-join>Join Get Fit Together <span class="p" id="sp">PKR 1,500/mo</span><span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
 <script>
 /* Where "Join" goes. Swap for your payment or Skool link when ready. */
 const WA='923427095503';
 let region='pk';
-const PRICE={pk:['PKR 1,400','PKR 1,400/mo'],intl:['$5','$5/mo']};
+const PRICE={pk:['PKR 1,500','PKR 1,500/mo'],intl:['$5','$5/mo']};
 function joinUrl(){
-  const msg=`Hi Dr. Tehreem's team! I want to join Get Fit Together (${region==='pk'?'Pakistan, PKR 1,400/month':'International, $5/month'}). Please tell me how to get started.`;
+  const msg=`Hi Dr. Tehreem's team! I want to join Get Fit Together (${region==='pk'?'Pakistan, PKR 1,500/month':'International, $5/month'}). Please tell me how to get started.`;
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
 function join(){ try{ if(window.fbq) fbq('track','Lead'); }catch(e){} window.open(joinUrl(),'_blank','noopener'); }
@@ -261,7 +261,7 @@ document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',(
   a.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.2,1)'});
   a.innerHTML=PRICE[region][0]+'<small>/ month</small>';
   document.getElementById('sp').textContent=PRICE[region][1];
-  document.querySelector('.hero .cta .btn').firstChild.textContent='Join for '+(region==='pk'?'PKR 1,400':'$5')+' / month ';
+  document.querySelector('.hero .cta .btn').firstChild.textContent='Join for '+(region==='pk'?'PKR 1,500':'$5')+' / month ';
 }));
 
 /* reveal */
