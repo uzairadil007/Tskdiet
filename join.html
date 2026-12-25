@@ -77,14 +77,14 @@ p{margin:0}a{color:inherit}
 .drag{font:500 .8rem var(--oct);color:var(--mut);margin-top:12px;display:flex;justify-content:center;gap:8px;align-items:center}
 .drag svg{animation:nudge 1.4s infinite}
 @keyframes nudge{50%{transform:translateX(5px)}}
-.hero .cta{margin-top:26px}
+.hero .cta{margin-top:clamp(30px,4vw,56px)}
 .fine{font-size:.78rem;color:var(--mut);margin-top:12px}
 
 /* map: picture with arrows */
 .map-sec{padding:76px 0 30px;text-align:center}
 .map-sec h2,.price h2{font-size:clamp(2rem,5vw,3.2rem);margin-top:14px}
 .map-sec .lead{color:var(--mut);max-width:46ch;margin:12px auto 0}
-.map{position:relative;display:grid;grid-template-columns:1fr minmax(0,360px) 1fr;gap:clamp(8px,4vw,70px);align-items:center;margin-top:44px;text-align:left}
+.map{position:relative;display:grid;grid-template-columns:1fr minmax(0,300px) 1fr;gap:clamp(8px,4vw,70px);align-items:center;margin-top:clamp(40px,5vw,64px);text-align:left}
 .col{display:grid;gap:clamp(18px,4vw,40px)}
 .col.r .co{flex-direction:row}
 .co{display:flex;gap:12px;align-items:flex-start;flex-direction:row-reverse;text-align:right;background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 30px -24px rgba(17,18,20,.5);position:relative;z-index:2;opacity:0;transform:scale(.9);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
@@ -93,12 +93,13 @@ p{margin:0}a{color:inherit}
 .co .ic{flex:none;width:42px;height:42px;border-radius:14px;background:var(--sage);display:grid;place-items:center}
 .co h3{font-size:1.02rem;letter-spacing:-.01em;line-height:1.2}
 .co p{font-size:.86rem;color:var(--mut);margin-top:4px;line-height:1.4}
-.pic{position:relative;aspect-ratio:4/5;display:grid;place-items:end center;z-index:1}
-.pic .blob{position:absolute;inset:12% 2% 0;border-radius:50% 50% 36px 36px;background:var(--sage)}
-.pic .ring{position:absolute;inset:4% -6% -4%;border-radius:50%;border:2px dashed rgba(17,18,20,.22);animation:spin 40s linear infinite}
+.pic{position:relative;aspect-ratio:1;z-index:1}
+.pic .blob{position:absolute;inset:0;border-radius:50%;background:var(--sage)}
+.pic .ring{position:absolute;inset:-7%;border-radius:50%;border:2px dashed rgba(17,18,20,.28);animation:spin 30s linear infinite}
+.pic .ring.r2{inset:-14%;border:1.5px dotted rgba(17,18,20,.22);animation-duration:45s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.pic img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;clip-path:inset(0 2% 0 2% round 0 0 36px 36px)}
-.pic .name{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(17,18,20,.5);z-index:2}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;box-shadow:0 0 0 6px #fff,0 24px 40px -20px rgba(17,18,20,.5)}
+.pic .name{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(17,18,20,.5);z-index:2}
 .pic .name span{font:500 .72rem var(--oct);color:var(--mut);margin-left:4px}
 svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
 svg.arrows path{fill:none;stroke:var(--forest);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1);transition-delay:var(--d,0s)}
@@ -108,14 +109,15 @@ svg.arrows circle{fill:var(--forest);opacity:0;transition:opacity .3s;transition
 
 /* mobile map: picture centred, three points each side */
 @media(max-width:760px){
-  .map{grid-template-columns:1fr 34% 1fr;gap:10px}
-  .col{gap:14px}
-  .co{flex-direction:column!important;align-items:flex-end;padding:11px;border-radius:18px;gap:7px}
+  .map{grid-template-columns:1fr 30% 1fr;gap:12px;margin-top:22px}
+  .col{gap:10px}
+  .co{flex-direction:column!important;align-items:flex-end;padding:9px 10px;border-radius:16px;gap:5px}
   .col.r .co{align-items:flex-start}
-  .co .ic{width:32px;height:32px;border-radius:10px}.co .ic svg{width:17px;height:17px}
-  .co h3{font-size:.82rem}
-  .co p{font-size:.72rem;margin-top:2px}
-  .pic .name{font-size:.7rem;padding:6px 10px;bottom:6px}.pic .name span{display:none}
+  .co .ic{width:28px;height:28px;border-radius:9px}.co .ic svg{width:15px;height:15px}
+  .co h3{font-size:.8rem}
+  .co p{font-size:.68rem;margin-top:1px;line-height:1.3}
+  .hero h1{font-size:2.3rem;margin-top:12px}.hero{padding-top:8px}.hero .cta{margin-top:24px}
+  .pic .name{font-size:.66rem;padding:5px 9px;bottom:-12px}.pic .name span{display:none}
   .ba{height:310px}.ba .side{padding:20px 18px 18px}.ba ul{font-size:.88rem}
 }
 
@@ -158,41 +160,6 @@ footer a{font-weight:700;text-decoration:none;color:var(--ink)}
 <section class="hero"><div class="wrap">
   <span class="eyebrow rv"><i></i>Get Fit Together · TSK Diet community</span>
   <h1 class="rv" style="--d:.08s">Burn up to <span class="num" id="hnum">20</span> lbs. Together.</h1>
-  <p class="sub rv" style="--d:.16s">Fix the basics first, food, water and movement, with Dr. Tehreem and a coach who keeps you on track. Bas consistency chahiye, perfection nahi.</p>
-
-  <div class="ba rv" style="--d:.24s;--p:100%" id="ba">
-    <div class="side after">
-      <span class="lab">After</span>
-      <div class="big">−20<small>lbs</small></div>
-      <ul>
-        <li><i>✓</i>Planned desi meals the whole family eats</li>
-        <li><i>✓</i>Strength training twice a week</li>
-        <li><i>✓</i>A coach who checks in, every week</li>
-      </ul>
-    </div>
-    <div class="side before" aria-hidden="true">
-      <span class="lab">Before</span>
-      <div class="big">0<small>lbs</small></div>
-      <ul>
-        <li><i>✕</i>"Diet Monday se", again</li>
-        <li><i>✕</i>Chai, biscuits and late dinners</li>
-        <li><i>✕</i>No plan, nobody checking in</li>
-      </ul>
-    </div>
-    <div class="handle"><span class="chip" id="chip">0 lbs</span><span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-    <input type="range" min="0" max="100" value="100" step="0.1" id="baIn" aria-label="Drag to compare before and after">
-  </div>
-  <p class="drag rv" style="--d:.3s">Drag to see the change <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
-
-  <div class="cta rv" style="--d:.36s"><a class="btn" href="#join" data-join>Join for PKR 1,500 / month <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
-  <div class="proof rv" style="--d:.42s"><span class="dots"><span></span><span></span><span></span></span><span>Join <b id="mem">12,800+</b> members already inside</span></div>
-</div></section>
-
-<section class="map-sec"><div class="wrap">
-  <span class="eyebrow rv"><i></i>What you get</span>
-  <h2 class="rv" style="--d:.08s">Everything inside Get Fit Together</h2>
-  <p class="lead rv" style="--d:.14s">One community, one plan, one coach who knows your name.</p>
-
   <div class="map" id="map">
     <svg class="arrows" id="arrows" aria-hidden="true"></svg>
     <div class="col l">
@@ -201,7 +168,7 @@ footer a{font-weight:700;text-decoration:none;color:var(--ink)}
       <div class="co" style="--d:.4s"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/></svg></span><div><h3>Desi meal plans</h3><p>Separate plans for men and women</p></div></div>
     </div>
     <div class="pic rv" id="pic">
-      <span class="ring"></span><span class="blob"></span>
+      <span class="ring r2"></span><span class="ring"></span><span class="blob"></span>
       <img src="img/hero-cut.webp" alt="Dr. Tehreem Khan">
       <span class="name">Dr. Tehreem Khan <span>· your coach</span></span>
     </div>
@@ -211,6 +178,8 @@ footer a{font-weight:700;text-decoration:none;color:var(--ink)}
       <div class="co" style="--d:.48s"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><div><h3>Basics first</h3><p>Food, water, movement, then build</p></div></div>
     </div>
   </div>
+  <div class="cta rv" style="--d:.36s"><a class="btn" href="#join" data-join>Join for PKR 1,500 / month <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  <div class="proof rv" style="--d:.42s"><span class="dots"><span></span><span></span><span></span></span><span>Join <b id="mem">12,800+</b> members already inside</span></div>
 </div></section>
 
 <section class="price" id="join"><div class="wrap">
@@ -268,31 +237,7 @@ document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',(
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-/* before / after slider: auto-plays until touched */
-const ba=document.getElementById('ba'),inp=document.getElementById('baIn'),chip=document.getElementById('chip');
-function setP(p){
-  ba.style.setProperty('--p',p+'%');
-  const lbs=Math.round(20*(1-p/100));
-  chip.textContent=(lbs?'−':'')+lbs+' lbs';
-  inp.value=p;
-  const c=v=>Math.max(0,Math.min(1,v));
-  ba.style.setProperty('--bo',c((p-45)/25));ba.style.setProperty('--ao',c((55-p)/25));
-}
-let auto=true,t0=null;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function loop(t){
-  if(!auto)return;
-  if(t0===null)t0=t;
-  const k=((t-t0)/4200)%2, e=k<1?k:2-k;           // 0→1→0
-  const s=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;      // ease
-  setP(92-s*84);
-  requestAnimationFrame(loop);
-}
-const startBa=new IntersectionObserver(es=>{if(es[0].isIntersecting){startBa.disconnect();if(reduce){setP(50)}else setTimeout(()=>requestAnimationFrame(loop),700)}},{threshold:.4});
-startBa.observe(ba);
-['pointerdown','keydown','touchstart'].forEach(ev=>inp.addEventListener(ev,()=>{auto=false},{passive:true}));
-inp.addEventListener('input',()=>{auto=false;setP(+inp.value)});
-
 /* headline number count-up */
 (()=>{const n=document.getElementById('hnum');if(reduce)return;let i=0;const go=()=>{i++;n.textContent=i;if(i<20)setTimeout(go,30+i*4)};n.textContent='0';setTimeout(go,500)})();
 
@@ -300,15 +245,15 @@ inp.addEventListener('input',()=>{auto=false;setP(+inp.value)});
 const map=document.getElementById('map'),svg=document.getElementById('arrows'),pic=document.getElementById('pic');
 function drawArrows(){
   const M=map.getBoundingClientRect(),P=pic.querySelector('.blob').getBoundingClientRect();
-  const cx=P.left+P.width/2-M.left, cy=P.top+P.height*.42-M.top, rx=P.width/2, ry=P.height*.5;
+  const cx=P.left+P.width/2-M.left, cy=P.top+P.height/2-M.top, rx=P.width/2*1.08, ry=rx;
   let html='';
   map.querySelectorAll('.co').forEach((c,i)=>{
     const R=c.getBoundingClientRect(), right=c.closest('.col').classList.contains('r');
     const x1=(right?R.left:R.right)-M.left, y1=R.top+R.height/2-M.top;
     // end point on the picture's outline, toward the card
     const ang=Math.atan2(y1-cy,x1-cx);
-    const x2=cx+Math.cos(ang)*rx*.92, y2=cy+Math.sin(ang)*ry*.92;
-    const mx=(x1+x2)/2, my=(y1+y2)/2 - (i%3-1)*-14 - 10;
+    const x2=cx+Math.cos(ang)*rx, y2=cy+Math.sin(ang)*ry;
+    const mx=(x1+x2)/2, my=(y1+y2)/2 - 8;
     const d=`M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
     const len=Math.hypot(x2-x1,y2-y1)*1.15+20;
     // arrowhead
@@ -319,7 +264,7 @@ function drawArrows(){
   });
   svg.innerHTML=html;
 }
-const mapIo=new IntersectionObserver(es=>{if(es[0].isIntersecting){drawArrows();requestAnimationFrame(()=>map.classList.add('in'));mapIo.disconnect()}},{threshold:.25});
+const mapIo=new IntersectionObserver(es=>{if(es[0].isIntersecting){drawArrows();requestAnimationFrame(()=>map.classList.add('in'));mapIo.disconnect()}},{threshold:.1});
 mapIo.observe(map);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawArrows,120)});
 pic.querySelector('img').addEventListener('load',drawArrows);
