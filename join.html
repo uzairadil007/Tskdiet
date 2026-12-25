@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Join Get Fit Together | TSK Diet</title>
+<meta name="description" content="Join Get Fit Together, Dr. Tehreem Khan's weight-loss community. Live calls, live workouts, desi meal plans and a coach who keeps you on track. PKR 1,400/month.">
+<meta property="og:title" content="Join Get Fit Together | TSK Diet">
+<meta property="og:description" content="Fix the basics, burn the fat, together. Live calls with Dr. Tehreem, live workouts and desi meal plans for PKR 1,400/month.">
+<meta property="og:image" content="img/hero-cut.webp">
+<meta name="theme-color" content="#f4f4f5">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Tomorrow:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Meta Pixel: paste your Pixel base code here, then call fbq('track','Lead') inside join() below. -->
+<style>
+:root{color-scheme:light;--forest:#111214;--sage:#c3e5dd;--sagel:#d9eee8;--sagell:#ecf6f3;--lav:#e3cdf5;--bg:#f4f4f5;--ink:#111214;--mut:#6b6e75;--line:#e3e4e8;--hel:"Helvetica World",Arimo,Helvetica,Arial,sans-serif;--oct:"TT Octo Square",Tomorrow,Arimo,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--hel);overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.eyebrow{font:500 .78rem/1.2 var(--oct);display:inline-flex;align-items:center;gap:8px;background:var(--sagel);padding:7px 14px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--forest);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 9px 0 26px;border-radius:999px;background:var(--forest);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;white-space:nowrap;border:0;cursor:pointer}
+.btn .ar{width:40px;height:40px;border-radius:50%;background:var(--sage);color:var(--forest);display:grid;place-items:center;transition:transform .35s;flex:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(17,18,20,.6)}.btn:hover .ar{transform:rotate(-45deg)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 3.2s 1.2s infinite}
+@keyframes sheen{40%,100%{transform:translateX(120%)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;padding:12px 0;background:linear-gradient(var(--bg) 60%,transparent)}
+.bar{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:7px 7px 7px 22px;box-shadow:0 10px 30px -18px rgba(17,18,20,.5)}
+.logo{font:700 1.6rem/1 var(--hel);letter-spacing:-.06em;text-decoration:none}
+.bar .btn{min-height:44px;font-size:.92rem;padding-left:18px}.bar .btn .ar{width:30px;height:30px}
+
+/* hero */
+.hero{padding:18px 0 10px;text-align:center}
+.hero h1{font-size:clamp(2.5rem,7.4vw,5rem);margin:16px auto 0;max-width:14ch}
+.hero h1 .num{display:inline-block;background:var(--sage);border-radius:18px;padding:0 .18em;font-family:var(--oct);font-weight:600;letter-spacing:-.04em}
+.hero .sub{color:var(--mut);font-size:1.08rem;max-width:44ch;margin:16px auto 0}
+.proof{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:.9rem;color:var(--mut)}
+.proof b{color:var(--ink);font-family:var(--oct);font-weight:600}
+.dots{display:flex}.dots span{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;background:var(--sage)}
+.dots span:nth-child(1){margin-left:0;background:var(--forest)}.dots span:nth-child(3){background:var(--lav)}
+
+/* before / after slider */
+.ba{position:relative;margin:28px auto 0;max-width:720px;height:330px;border-radius:30px;overflow:hidden;user-select:none;touch-action:pan-y;box-shadow:0 30px 60px -36px rgba(17,18,20,.55);text-align:left}
+.ba .side{position:absolute;inset:0;padding:26px 26px 24px;display:flex;flex-direction:column}
+.ba .after{background:var(--forest);color:#fff}
+.ba .before{background:#e6e7ea;color:var(--ink);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .lab{font:500 .78rem var(--oct);letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(17,18,20,.08)}
+.ba .after .lab{background:var(--sage);color:var(--forest);align-self:flex-end}
+.ba .before .big,.ba .before ul{opacity:var(--bo,1);transition:opacity .15s}
+.ba .after .big,.ba .after ul{opacity:var(--ao,0);transition:opacity .15s}
+.ba .after .big,.ba .after ul{text-align:right}.ba .after li{flex-direction:row-reverse}
+.ba .big{font:600 clamp(3.2rem,11vw,5.4rem)/1 var(--oct);letter-spacing:-.05em;margin-top:18px}
+.ba .big small{font-size:.32em;letter-spacing:0;margin-left:6px;font-weight:500}
+.ba .after .big{color:var(--sage)}
+.ba ul{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:8px;font-size:.98rem;font-weight:500}
+.ba li{display:flex;gap:10px;align-items:flex-start}
+.ba li i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.7rem;margin-top:2px}
+.ba .before li i{background:#cfd1d6}
+.ba .after li i{background:var(--sage);color:var(--forest)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:0;pointer-events:none;z-index:3}
+.ba .handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.25)}
+.ba .knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.45)}
+.ba .chip{position:absolute;top:18px;left:0;transform:translateX(-50%);background:#fff;color:var(--forest);font:600 .9rem var(--oct);padding:7px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(0,0,0,.4)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:4}
+.drag{font:500 .8rem var(--oct);color:var(--mut);margin-top:12px;display:flex;justify-content:center;gap:8px;align-items:center}
+.drag svg{animation:nudge 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.hero .cta{margin-top:26px}
+.fine{font-size:.78rem;color:var(--mut);margin-top:12px}
+
+/* map: picture with arrows */
+.map-sec{padding:76px 0 30px;text-align:center}
+.map-sec h2,.price h2{font-size:clamp(2rem,5vw,3.2rem);margin-top:14px}
+.map-sec .lead{color:var(--mut);max-width:46ch;margin:12px auto 0}
+.map{position:relative;display:grid;grid-template-columns:1fr minmax(0,360px) 1fr;gap:clamp(8px,4vw,70px);align-items:center;margin-top:44px;text-align:left}
+.col{display:grid;gap:clamp(18px,4vw,40px)}
+.col.r .co{flex-direction:row}
+.co{display:flex;gap:12px;align-items:flex-start;flex-direction:row-reverse;text-align:right;background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 30px -24px rgba(17,18,20,.5);position:relative;z-index:2;opacity:0;transform:scale(.9);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.col.r .co{text-align:left}
+.map.in .co{opacity:1;transform:none}
+.co .ic{flex:none;width:42px;height:42px;border-radius:14px;background:var(--sage);display:grid;place-items:center}
+.co h3{font-size:1.02rem;letter-spacing:-.01em;line-height:1.2}
+.co p{font-size:.86rem;color:var(--mut);margin-top:4px;line-height:1.4}
+.pic{position:relative;aspect-ratio:4/5;display:grid;place-items:end center;z-index:1}
+.pic .blob{position:absolute;inset:12% 2% 0;border-radius:50% 50% 36px 36px;background:var(--sage)}
+.pic .ring{position:absolute;inset:4% -6% -4%;border-radius:50%;border:2px dashed rgba(17,18,20,.22);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pic img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;clip-path:inset(0 2% 0 2% round 0 0 36px 36px)}
+.pic .name{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(17,18,20,.5);z-index:2}
+.pic .name span{font:500 .72rem var(--oct);color:var(--mut);margin-left:4px}
+svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+svg.arrows path{fill:none;stroke:var(--forest);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1);transition-delay:var(--d,0s)}
+.map.in svg.arrows path{stroke-dashoffset:0}
+svg.arrows circle{fill:var(--forest);opacity:0;transition:opacity .3s;transition-delay:calc(var(--d,0s) + 1s)}
+.map.in svg.arrows circle{opacity:1}
+
+/* mobile map: picture centred, three points each side */
+@media(max-width:760px){
+  .map{grid-template-columns:1fr 34% 1fr;gap:10px}
+  .col{gap:14px}
+  .co{flex-direction:column!important;align-items:flex-end;padding:11px;border-radius:18px;gap:7px}
+  .col.r .co{align-items:flex-start}
+  .co .ic{width:32px;height:32px;border-radius:10px}.co .ic svg{width:17px;height:17px}
+  .co h3{font-size:.82rem}
+  .co p{font-size:.72rem;margin-top:2px}
+  .pic .name{font-size:.7rem;padding:6px 10px;bottom:6px}.pic .name span{display:none}
+  .ba{height:310px}.ba .side{padding:20px 18px 18px}.ba ul{font-size:.88rem}
+}
+
+/* price */
+.price{padding:60px 0 40px;text-align:center}
+.card{max-width:520px;margin:30px auto 0;background:var(--forest);color:#fff;border-radius:32px;padding:30px 26px 26px;text-align:left;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(var(--sage),transparent 65%);opacity:.18;top:-120px;right:-100px;animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-30px,30px)}}
+.tog{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;position:relative}
+.tog button{border:0;background:none;color:#fff;font:500 .82rem var(--oct);padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.tog button.on{background:var(--sage);color:var(--forest)}
+.amt{font:600 clamp(3rem,12vw,4.2rem)/1 var(--oct);letter-spacing:-.05em;margin-top:20px;color:var(--sage)}
+.amt small{font-size:.3em;color:rgba(255,255,255,.7);letter-spacing:0;margin-left:6px;font-weight:500}
+.card .tl{color:rgba(255,255,255,.72);margin-top:8px;font-size:.95rem}
+.card ul{list-style:none;padding:0;margin:22px 0 24px;display:grid;gap:11px}
+.card li{display:flex;gap:12px;align-items:flex-start;font-size:.96rem}
+.card li i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sage);color:var(--forest);display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:700;margin-top:1px}
+.card .btn{width:100%;background:var(--sage);color:var(--forest)}.card .btn .ar{background:var(--forest);color:var(--sage)}
+.card .fine{color:rgba(255,255,255,.6);text-align:center}
+
+footer{text-align:center;padding:30px 16px 20px;font-size:.82rem;color:var(--mut);display:grid;gap:6px}
+footer a{font-weight:700;text-decoration:none;color:var(--ink)}
+
+/* sticky join bar */
+.sticky{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(520px,calc(100% - 28px));z-index:40;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sticky.on{transform:translate(-50%,0)}
+.sticky .btn{width:100%;box-shadow:0 18px 40px -14px rgba(17,18,20,.7)}
+.sticky .btn span.p{font:500 .8rem var(--oct);color:var(--sage);margin-left:auto;margin-right:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.co{opacity:1;transform:none}svg.arrows path{stroke-dashoffset:0}svg.arrows circle{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><div class="bar">
+  <a class="logo" href="https://tskdiet.com" aria-label="TSK Diet home">TSK</a>
+  <a class="btn" href="#join" data-join>Join now <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow rv"><i></i>Get Fit Together · TSK Diet community</span>
+  <h1 class="rv" style="--d:.08s">Burn up to <span class="num" id="hnum">20</span> lbs. Together.</h1>
+  <p class="sub rv" style="--d:.16s">Fix the basics first, food, water and movement, with Dr. Tehreem and a coach who keeps you on track. Bas consistency chahiye, perfection nahi.</p>
+
+  <div class="ba rv" style="--d:.24s;--p:100%" id="ba">
+    <div class="side after">
+      <span class="lab">After</span>
+      <div class="big">−20<small>lbs</small></div>
+      <ul>
+        <li><i>✓</i>Planned desi meals the whole family eats</li>
+        <li><i>✓</i>Strength training twice a week</li>
+        <li><i>✓</i>A coach who checks in, every week</li>
+      </ul>
+    </div>
+    <div class="side before" aria-hidden="true">
+      <span class="lab">Before</span>
+      <div class="big">0<small>lbs</small></div>
+      <ul>
+        <li><i>✕</i>"Diet Monday se", again</li>
+        <li><i>✕</i>Chai, biscuits and late dinners</li>
+        <li><i>✕</i>No plan, nobody checking in</li>
+      </ul>
+    </div>
+    <div class="handle"><span class="chip" id="chip">0 lbs</span><span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    <input type="range" min="0" max="100" value="100" step="0.1" id="baIn" aria-label="Drag to compare before and after">
+  </div>
+  <p class="drag rv" style="--d:.3s">Drag to see the change <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+
+  <div class="cta rv" style="--d:.36s"><a class="btn" href="#join" data-join>Join for PKR 1,400 / month <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  <div class="proof rv" style="--d:.42s"><span class="dots"><span></span><span></span><span></span></span><span>Join <b id="mem">12,800+</b> members already inside</span></div>
+</div></section>
+
+<section class="map-sec"><div class="wrap">
+  <span class="eyebrow rv"><i></i>What you get</span>
+  <h2 class="rv" style="--d:.08s">Everything inside Get Fit Together</h2>
+  <p class="lead rv" style="--d:.14s">One community, one plan, one coach who knows your name.</p>
+
+  <div class="map" id="map">
+    <svg class="arrows" id="arrows" aria-hidden="true"></svg>
+    <div class="col l">
+      <div class="co" style="--d:.1s"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg></span><div><h3>Live calls with Dr. Tehreem</h3><p>Twice a week, ask her anything</p></div></div>
+      <div class="co" style="--d:.25s"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span><div><h3>Live workouts</h3><p>Strength training twice a week</p></div></div>
+      <div class="co" style="--d:.4s"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/></svg></span><div><h3>Desi meal plans</h3><p>Separate plans for men and women</p></div></div>
+    </div>
+    <div class="pic rv" id="pic">
+      <span class="ring"></span><span class="blob"></span>
+      <img src="img/hero-cut.webp" alt="Dr. Tehreem Khan">
+      <span class="name">Dr. Tehreem Khan <span>· your coach</span></span>
+    </div>
+    <div class="col r">
+      <div class="co" style="--d:.18s"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 14.5c3 0 6 1.5 6 4.5"/></svg></span><div><h3>Your own coach</h3><p>Groups of 10 with one dietitian</p></div></div>
+      <div class="co" style="--d:.33s"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span><div><h3>Weight-loss challenges</h3><p>Goals that keep you going</p></div></div>
+      <div class="co" style="--d:.48s"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><div><h3>Basics first</h3><p>Food, water, movement, then build</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="price" id="join"><div class="wrap">
+  <span class="eyebrow rv"><i></i>Join today</span>
+  <h2 class="rv" style="--d:.08s">Less than a cup of chai a day</h2>
+  <div class="card rv" style="--d:.16s">
+    <div class="tog" role="group" aria-label="Choose your region"><button class="on" data-r="pk">Pakistan</button><button data-r="intl">International</button></div>
+    <div class="amt" id="amt">PKR 1,400<small>/ month</small></div>
+    <p class="tl">Get Fit Together, the TSK Diet community</p>
+    <ul>
+      <li><i>✓</i>2 live calls a week with Dr. Tehreem</li>
+      <li><i>✓</i>Live workout sessions, strength training twice a week</li>
+      <li><i>✓</i>Desi meal plans, separate for men and women</li>
+      <li><i>✓</i>A dietitian coach for your group of 10</li>
+      <li><i>✓</i>Weight-loss challenges all year</li>
+    </ul>
+    <a class="btn" href="#" data-join id="joinBtn">Join Get Fit Together <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <p class="fine">You'll message our team on WhatsApp to get started.</p>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <span>Results vary from person to person. Not a replacement for medical advice.</span>
+  <span>© <span id="yr">2026</span> TSK Diet · Made by <a href="https://www.jugaar.media" target="_blank" rel="noopener">jugaar.media</a></span>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#join" data-join>Join Get Fit Together <span class="p" id="sp">PKR 1,400/mo</span><span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+
+<script>
+/* Where "Join" goes. Swap for your payment or Skool link when ready. */
+const WA='923427095503';
+let region='pk';
+const PRICE={pk:['PKR 1,400','PKR 1,400/mo'],intl:['$5','$5/mo']};
+function joinUrl(){
+  const msg=`Hi Dr. Tehreem's team! I want to join Get Fit Together (${region==='pk'?'Pakistan, PKR 1,400/month':'International, $5/month'}). Please tell me how to get started.`;
+  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+}
+function join(){ try{ if(window.fbq) fbq('track','Lead'); }catch(e){} window.open(joinUrl(),'_blank','noopener'); }
+document.getElementById('joinBtn').addEventListener('click',e=>{e.preventDefault();join()});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* region toggle */
+document.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',()=>{
+  region=b.dataset.r;
+  document.querySelectorAll('.tog button').forEach(x=>x.classList.toggle('on',x===b));
+  const a=document.getElementById('amt');
+  a.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.2,1)'});
+  a.innerHTML=PRICE[region][0]+'<small>/ month</small>';
+  document.getElementById('sp').textContent=PRICE[region][1];
+  document.querySelector('.hero .cta .btn').firstChild.textContent='Join for '+(region==='pk'?'PKR 1,400':'$5')+' / month ';
+}));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* before / after slider: auto-plays until touched */
+const ba=document.getElementById('ba'),inp=document.getElementById('baIn'),chip=document.getElementById('chip');
+function setP(p){
+  ba.style.setProperty('--p',p+'%');
+  const lbs=Math.round(20*(1-p/100));
+  chip.textContent=(lbs?'−':'')+lbs+' lbs';
+  inp.value=p;
+  const c=v=>Math.max(0,Math.min(1,v));
+  ba.style.setProperty('--bo',c((p-45)/25));ba.style.setProperty('--ao',c((55-p)/25));
+}
+let auto=true,t0=null;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function loop(t){
+  if(!auto)return;
+  if(t0===null)t0=t;
+  const k=((t-t0)/4200)%2, e=k<1?k:2-k;           // 0→1→0
+  const s=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;      // ease
+  setP(92-s*84);
+  requestAnimationFrame(loop);
+}
+const startBa=new IntersectionObserver(es=>{if(es[0].isIntersecting){startBa.disconnect();if(reduce){setP(50)}else setTimeout(()=>requestAnimationFrame(loop),700)}},{threshold:.4});
+startBa.observe(ba);
+['pointerdown','keydown','touchstart'].forEach(ev=>inp.addEventListener(ev,()=>{auto=false},{passive:true}));
+inp.addEventListener('input',()=>{auto=false;setP(+inp.value)});
+
+/* headline number count-up */
+(()=>{const n=document.getElementById('hnum');if(reduce)return;let i=0;const go=()=>{i++;n.textContent=i;if(i<20)setTimeout(go,30+i*4)};n.textContent='0';setTimeout(go,500)})();
+
+/* arrows from each point to the picture */
+const map=document.getElementById('map'),svg=document.getElementById('arrows'),pic=document.getElementById('pic');
+function drawArrows(){
+  const M=map.getBoundingClientRect(),P=pic.querySelector('.blob').getBoundingClientRect();
+  const cx=P.left+P.width/2-M.left, cy=P.top+P.height*.42-M.top, rx=P.width/2, ry=P.height*.5;
+  let html='';
+  map.querySelectorAll('.co').forEach((c,i)=>{
+    const R=c.getBoundingClientRect(), right=c.closest('.col').classList.contains('r');
+    const x1=(right?R.left:R.right)-M.left, y1=R.top+R.height/2-M.top;
+    // end point on the picture's outline, toward the card
+    const ang=Math.atan2(y1-cy,x1-cx);
+    const x2=cx+Math.cos(ang)*rx*.92, y2=cy+Math.sin(ang)*ry*.92;
+    const mx=(x1+x2)/2, my=(y1+y2)/2 - (i%3-1)*-14 - 10;
+    const d=`M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    const len=Math.hypot(x2-x1,y2-y1)*1.15+20;
+    // arrowhead
+    const a=Math.atan2(y2-my,x2-mx), h=8;
+    const hx1=x2-h*Math.cos(a-.5), hy1=y2-h*Math.sin(a-.5), hx2=x2-h*Math.cos(a+.5), hy2=y2-h*Math.sin(a+.5);
+    const dl=c.style.getPropertyValue('--d')||'0s';
+    html+=`<path d="${d} M${hx1.toFixed(1)} ${hy1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} L${hx2.toFixed(1)} ${hy2.toFixed(1)}" style="--len:${(len+30).toFixed(0)};--d:calc(${dl} + .2s)"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.5" style="--d:${dl}"/>`;
+  });
+  svg.innerHTML=html;
+}
+const mapIo=new IntersectionObserver(es=>{if(es[0].isIntersecting){drawArrows();requestAnimationFrame(()=>map.classList.add('in'));mapIo.disconnect()}},{threshold:.25});
+mapIo.observe(map);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawArrows,120)});
+pic.querySelector('img').addEventListener('load',drawArrows);
+if(document.fonts)document.fonts.ready.then(drawArrows);
+
+/* sticky join bar: shows after the hero, hides at the price card */
+const sticky=document.getElementById('sticky'),hero=document.querySelector('.hero .cta'),card=document.querySelector('.card');
+let pastHero=false,atCard=false;
+const upd=()=>sticky.classList.toggle('on',pastHero&&!atCard);
+new IntersectionObserver(es=>{pastHero=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;upd()}).observe(hero);
+new IntersectionObserver(es=>{atCard=es[0].isIntersecting;upd()},{threshold:.2}).observe(card);
+
+/* in-page join links scroll smoothly to the price card */
+document.querySelectorAll('a[data-join][href="#join"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('join').scrollIntoView({behavior:'smooth'})}));
+</script>
+</body>
+</html>
